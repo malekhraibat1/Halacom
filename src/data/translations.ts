@@ -1,0 +1,700 @@
+import { IMAGES, type UseCaseId } from './company';
+
+export type Language = 'ar' | 'en';
+
+export interface TranslatedGalleryItem {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  subtitle: string;
+}
+
+export interface SiteContent {
+  metaTitle: string;
+  companyName: string;
+  productName: string;
+  tagline: string;
+  heritageClaim: string;
+  naturalClaim: string;
+  location: string;
+  storageNote: string;
+  nav: {
+    home: string;
+    product: string;
+    quality: string;
+    contact: string;
+    orderNow: string;
+    openMenu: string;
+    closeMenu: string;
+    mainNavLabel: string;
+    mobileNavLabel: string;
+    switchLabel: string;
+    switchAriaLabel: string;
+  };
+  hero: {
+    headline: string;
+    descriptionPrefix: string;
+    descriptionSuffix: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    imageAlt: string;
+  };
+  keySpecs: { value: string; label: string; detail: string }[];
+  productSection: {
+    kicker: string;
+    heading: string;
+    description: string;
+    zoomLabel: (caption: string) => string;
+    closeLightbox: string;
+    gallery: TranslatedGalleryItem[];
+    cardTitle: string;
+    cardSubtitle: string;
+    tabsAriaLabel: string;
+    tabs: {
+      specs: string;
+      ingredients: string;
+      storage: string;
+    };
+    specRows: { label: string; value: string }[];
+    ingredients: { index: string; title: string; description: string }[];
+    storagePoints: { number: string; title: string; description: string }[];
+  };
+  qualitySection: {
+    kicker: string;
+    heading: string;
+    pillars: { number: string; title: string; body: string }[];
+    useCasesLabel: string;
+    useCasesAriaLabel: string;
+    useCases: {
+      id: UseCaseId;
+      label: string;
+      heading: string;
+      summary: string;
+      points: string[];
+    }[];
+    inquireCta: string;
+  };
+  contactSection: {
+    kicker: string;
+    heading: string;
+    description: string;
+    addressLabel: string;
+    primaryPhoneLabel: string;
+    secondaryPhoneLabel: string;
+    emailLabel: string;
+    copy: string;
+    copied: string;
+    copyWhatsappAria: string;
+    copyPhoneAria: string;
+    copyEmailAria: string;
+    formTitle: string;
+    formSubtitlePrefix: string;
+    formSubtitleSuffix: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    phoneLabel: string;
+    phonePlaceholder: string;
+    businessLabel: string;
+    businessTypes: string[];
+    cityLabel: string;
+    cityPlaceholder: string;
+    quantityLabel: string;
+    quantityPlaceholder: string;
+    notesLabel: string;
+    notesPlaceholder: string;
+    errorName: string;
+    errorPhone: string;
+    submitButton: string;
+    emailAlternative: string;
+    successTitle: string;
+    successDescription: string;
+    sendWhatsappNow: string;
+    editOrder: string;
+    whatsappGreeting: (data: {
+      name: string;
+      phone: string;
+      businessType: string;
+      city: string;
+      quantity: string;
+      notes: string;
+    }) => string;
+  };
+  footer: {
+    rights: (year: number) => string;
+  };
+}
+
+export const TRANSLATIONS: Record<Language, SiteContent> = {
+  ar: {
+    metaTitle: 'شركة الحلا الزراعية | جبنة بيضاء مغلية',
+    companyName: 'شركة الحلا الزراعية',
+    productName: 'جبنة بيضاء مغلية',
+    tagline: 'جبنة محضرة من حليب بقري طازج ومبستر',
+    heritageClaim: 'جبنة ع الأصول',
+    naturalClaim: '100% طبيعي',
+    location: 'فلسطين - الخليل - دورا',
+    storageNote: 'تحفظ بعيداً عن أشعة الشمس والرطوبة',
+    nav: {
+      home: 'الرئيسية',
+      product: 'المنتج والمواصفات',
+      quality: 'الجودة',
+      contact: 'تواصل معنا',
+      orderNow: 'اطلب الآن',
+      openMenu: 'فتح القائمة',
+      closeMenu: 'إغلاق القائمة',
+      mainNavLabel: 'التنقل الرئيسي',
+      mobileNavLabel: 'قائمة الجوال',
+      switchLabel: 'EN',
+      switchAriaLabel: 'التبديل إلى اللغة الإنجليزية',
+    },
+    hero: {
+      headline: 'جبنة بيضاء مغلية، بمطّة أصيلة وجودة ع الأصول',
+      descriptionPrefix: 'من إنتاج',
+      descriptionSuffix:
+        'الخيار الموثوق لمحلات الكنافة والحلويات والموزعين بفضل قوامها المتماسك ومكوناتها الطبيعية النقية.',
+      ctaPrimary: 'اطلب عبر واتساب',
+      ctaSecondary: 'استعراض المواصفات',
+      imageAlt:
+        'كنافة ذهبية ساخنة مع جبنة بيضاء مغلية مطاطية من شركة الحلا الزراعية',
+    },
+    keySpecs: [
+      {
+        value: '20 كغم',
+        label: 'الوزن الصافي',
+        detail: 'العبوة الكاملة مع المحلول الملحي الحافظ',
+      },
+      {
+        value: '11 كغم',
+        label: 'الوزن المصفى',
+        detail: 'صافي وزن قوالب الجبنة البيضاء المغلية',
+      },
+      {
+        value: '24%',
+        label: 'نسبة الدسم',
+        detail: 'قوام غني ومطّة متماسكة مثالية للخبز والحلويات',
+      },
+      {
+        value: '12 شهراً',
+        label: 'مدة الصلاحية',
+        detail: 'صالحة لمدة عام كامل من تاريخ الإنتاج',
+      },
+    ],
+    productSection: {
+      kicker: 'المنتج الرئيسي · جبنة ع الأصول',
+      heading: 'جبنة بيضاء مغلية بجودة واضحة من أول نظرة',
+      description:
+        'جبنة محضرة من حليب بقري طازج ومبستر، بقوالب نقية ومرتبة تمنحك نتيجة ثابتة سواء في صواني الكنافة الساخنة أو في التوزيع التجاري اليومي.',
+      zoomLabel: (caption) => `تكبير صورة: ${caption}`,
+      closeLightbox: 'إغلاق معاينة الصورة',
+      gallery: [
+        {
+          id: 'cheese-blocks',
+          src: IMAGES.cheeseBlocks,
+          alt: 'قوالب جبنة بيضاء مغلية مرتبة ونقية من إنتاج شركة الحلا الزراعية',
+          caption: 'قوالب جبنة بيضاء مغلية متماسكة',
+          subtitle: 'تقطيع نظيف ولون ناصع جاهز للاستخدام والتقطيع',
+        },
+        {
+          id: 'kunafa-tray',
+          src: IMAGES.kunafaTray,
+          alt: 'صينية كنافة ذهبية محشوة بالجبنة البيضاء المطاطية مع الفستق الحلبي',
+          caption: 'مطّة مثالية للكنافة والحلويات الساخنة',
+          subtitle: 'تذوب بسلاسة وتمنح خيوطاً طويلة دون انفصال السوائل',
+        },
+        {
+          id: 'fresh-milk',
+          src: IMAGES.freshMilk,
+          alt: 'حليب بقري طازج ومبستر مع مكعبات جبنة بيضاء طبيعية',
+          caption: 'محضرة من حليب بقري طازج ومبستر',
+          subtitle: 'مكونات بسيطة وطبيعية 100% بطعم بلدي أصيل',
+        },
+      ],
+      cardTitle: 'بطاقة المنتج الرسمية',
+      cardSubtitle: 'البيانات المعتمدة كما تظهر على عبوة شركة الحلا الزراعية',
+      tabsAriaLabel: 'تفاصيل المنتج',
+      tabs: {
+        specs: 'المواصفات والأوزان',
+        ingredients: 'المكونات الطبيعية',
+        storage: 'إرشادات الحفظ',
+      },
+      specRows: [
+        { label: 'اسم المنتج', value: 'جبنة بيضاء مغلية' },
+        { label: 'الشركة المنتجة', value: 'شركة الحلا الزراعية' },
+        { label: 'الوزن الصافي', value: '20 كغم' },
+        { label: 'الوزن المصفى', value: '11 كغم' },
+        { label: 'نسبة الدسم', value: '24%' },
+        { label: 'مدة الصلاحية', value: 'عام واحد من تاريخ الإنتاج' },
+        { label: 'بلد ومنطقة الإنتاج', value: 'فلسطين - الخليل - دورا' },
+      ],
+      ingredients: [
+        {
+          index: '01.',
+          title: 'حليب بقري طازج ومبستر',
+          description:
+            'الأساس الوحيد لقوام الجبنة المتماسك وطعمها الطبيعي المتوازن.',
+        },
+        {
+          index: '02.',
+          title: 'ماء نقي',
+          description:
+            'يُستخدم ضمن مراحل التحضير والحفظ لضمان نقاء الطعم وجودة المحلول.',
+        },
+        {
+          index: '03.',
+          title: 'ملح وملح طعام',
+          description:
+            'بكميات مدروسة تمنح الجبنة توازناً في النكهة وتحافظ عليها لمدة عام كامل.',
+        },
+        {
+          index: '04.',
+          title: 'منفحة',
+          description:
+            'تساعد على تكوين الخثرة الطبيعية ومنح الجبنة ليونة ومطّة مثالية عند التسخين.',
+        },
+      ],
+      storagePoints: [
+        {
+          number: '01.',
+          title: 'بعيداً عن أشعة الشمس والرطوبة',
+          description:
+            'تحفظ بعيداً عن أشعة الشمس والرطوبة للحفاظ على سلامة العبوة وجودة الجبنة طوال فترة الصلاحية.',
+        },
+        {
+          number: '02.',
+          title: 'الحفاظ على المحلول الملحي',
+          description:
+            'تبقى قوالب الجبنة مغمورة داخل المحلول الملحي الحافظ حتى وقت التحضير أو التقطيع.',
+        },
+        {
+          number: '03.',
+          title: 'التحلية قبل إعداد الكنافة',
+          description:
+            'تُقطع الشرائح وتُنقع في ماء نقي مع تبديله حسب درجة الملوحة المطلوبة للحصول على مطّة متماسكة ونكهة متوازنة.',
+        },
+      ],
+    },
+    qualitySection: {
+      kicker: 'معايير الإنتاج · 100% طبيعي',
+      heading: 'صنعة تقليدية ومكونات صافية تدوم جودتها طوال العام',
+      pillars: [
+        {
+          number: '01.',
+          title: 'حليب بقري طازج ومبستر',
+          body: 'نعتمد في إنتاج الجبنة البيضاء المغلية على حليب بقري طازج خضع لعملية بسترة كاملة لضمان السلامة الغذائية وثبات النكهة في كل عبوة.',
+        },
+        {
+          number: '02.',
+          title: 'مكونات طبيعية 100%',
+          body: 'خلطة صافية وواضحة تقتصر على الحليب الطازج المبستر والماء والملح والمنفحة دون أي إضافات معقدة أو بدائل مصنّعة.',
+        },
+        {
+          number: '03.',
+          title: 'جبنة ع الأصول بمطّة متوازنة',
+          body: 'نسبة الدسم البالغة 24% تمنح الجبنة مرونة عالية ومطّة محببة عند التحضير في الكنافة النابلسية والمعجنات الساخنة.',
+        },
+        {
+          number: '04.',
+          title: 'تعبئة عملية وصلاحية عام كامل',
+          body: 'تتوفر بوزن صافي 20 كغم ووزن مصفى 11 كغم لتلبية احتياجات المحلات والتجار، مع حفظ ممتاز يصل إلى عام من تاريخ الإنتاج.',
+        },
+      ],
+      useCasesLabel: 'الاستخدامات المناسبة',
+      useCasesAriaLabel: 'فئات العملاء',
+      useCases: [
+        {
+          id: 'kunafa',
+          label: 'محلات الكنافة والحلويات',
+          heading: 'مطّة ثابتة ونكهة متوازنة في كل صينية',
+          summary:
+            'تم تطوير الجبنة البيضاء المغلية من شركة الحلا الزراعية لتمنح محلات الكنافة والحلويات الشرقية قواماً متماسكاً ومطّة طويلة ترضي الزبائن.',
+          points: [
+            'سهولة التحلية بالنقع المتوازن قبل الاستخدام في صواني الكنافة.',
+            'ذوبان ناعم ومتجانس بفضل نسبة دسم 24% وحليب بقري طازج ومبستر.',
+            'لون أبيض ناصع يحافظ على شكل الكنافة والحلويات بعد الخبز.',
+          ],
+        },
+        {
+          id: 'wholesale',
+          label: 'الموزعون وتجار الجملة',
+          heading: 'عبوة تجارية موثوقة وسهلة التخزين',
+          summary:
+            'وزن صافي 20 كغم وصافٍ مصفى 11 كغم يوفّران كفاءة ممتازة في النقل والتوزيع والتخزين للمتاجر والمحلات في مختلف المناطق.',
+          points: [
+            'صلاحية لمدة عام كامل من تاريخ الإنتاج عند الحفظ بعيداً عن الشمس والرطوبة.',
+            'معلومات واضحة ومطبوعة بالكامل على العبوة تشمل الأوزان والمكونات ونسبة الدسم.',
+            'تواصل مباشر وسريع مع فريق الشركة عبر الهاتف أو واتساب لتنسيق الكميات.',
+          ],
+        },
+        {
+          id: 'kitchens',
+          label: 'المطاعم والمخابز',
+          heading: 'مكون أساسي متعدد الاستخدامات اليومية',
+          summary:
+            'تناسب الفطائر والمعجنات والمناقيش والوجبات الساخنة التي تتطلب جبنة طبيعية متماسكة وسهلة التقطيع والبشر.',
+          points: [
+            'قوالب نظيفة ومرتبة يسهل تقطيعها وتقسيمها حسب الحاجة اليومية.',
+            'نكهة طبيعية صافية تنسجم مع الأعشاب والبهارات والخبز الطازج.',
+            'مصدر ثابت الجودة من إنتاج شركة الحلا الزراعية في فلسطين - الخليل - دورا.',
+          ],
+        },
+      ],
+      inquireCta: 'استفسر عن التوريد والكميات',
+    },
+    contactSection: {
+      kicker: 'تواصل مباشر',
+      heading: 'للطلبات والتوزيع بالجملة',
+      description:
+        'يسعد فريق شركة الحلا الزراعية بالرد على استفسارات المحلات والتجار وتنسيق طلبات الجبنة البيضاء المغلية مباشرة عبر الهاتف أو واتساب أو البريد الإلكتروني.',
+      addressLabel: 'العنوان',
+      primaryPhoneLabel: 'هاتف وواتساب',
+      secondaryPhoneLabel: 'هاتف التواصل',
+      emailLabel: 'البريد الإلكتروني',
+      copy: 'نسخ',
+      copied: 'تم النسخ',
+      copyWhatsappAria: 'نسخ رقم الواتساب',
+      copyPhoneAria: 'نسخ رقم الهاتف',
+      copyEmailAria: 'نسخ البريد الإلكتروني',
+      formTitle: 'أرسل طلبك أو استفسارك',
+      formSubtitlePrefix:
+        'املأ البيانات التالية لتجهيز رسالة منظمة وإرسالها مباشرة عبر واتساب على الرقم',
+      formSubtitleSuffix: '.',
+      nameLabel: 'الاسم أو اسم المحل',
+      namePlaceholder: 'مثال: حلويات الخليل',
+      phoneLabel: 'رقم الهاتف',
+      phonePlaceholder: '0599-000000',
+      businessLabel: 'نوع النشاط',
+      businessTypes: [
+        'محل كنافة وحلويات',
+        'موزع / تاجر جملة',
+        'مطعم / مخبز',
+        'طلب شخصي / استفسار عام',
+      ],
+      cityLabel: 'المدينة / المنطقة (اختياري)',
+      cityPlaceholder: 'مثال: دورا - الخليل',
+      quantityLabel: 'الكمية المطلوبة (اختياري)',
+      quantityPlaceholder: 'مثال: 5 عبوات (وزن صافي 20 كغم)',
+      notesLabel: 'ملاحظات إضافية (اختياري)',
+      notesPlaceholder: 'اذكر موعد التوصيل المناسب أو أي استفسار عن الأسعار...',
+      errorName: 'يرجى إدخال الاسم أو اسم المحل.',
+      errorPhone: 'يرجى إدخال رقم هاتف صحيح للتواصل.',
+      submitButton: 'تجهيز الطلب عبر واتساب',
+      emailAlternative: 'أو راسلنا عبر البريد الإلكتروني',
+      successTitle: 'تم تجهيز رسالتك بنجاح',
+      successDescription:
+        'اضغط على الزر بالأسفل لفتح محادثة واتساب مع شركة الحلا الزراعية وإرسال تفاصيل طلبك مباشرة.',
+      sendWhatsappNow: 'إرسال عبر واتساب الآن',
+      editOrder: 'تعديل الطلب',
+      whatsappGreeting: ({
+        name,
+        phone,
+        businessType,
+        city,
+        quantity,
+        notes,
+      }) => {
+        const lines = [
+          'مرحباً شركة الحلا الزراعية،',
+          'أرغب بالاستفسار عن منتج جبنة بيضاء مغلية.',
+          `الاسم: ${name}`,
+          `رقم الهاتف: ${phone}`,
+          `نوع النشاط: ${businessType}`,
+        ];
+        if (city) lines.push(`المدينة / المنطقة: ${city}`);
+        if (quantity) lines.push(`الكمية المطلوبة: ${quantity}`);
+        if (notes) lines.push(`ملاحظات: ${notes}`);
+        return lines.join('\n');
+      },
+    },
+    footer: {
+      rights: (year) => `© ${year} شركة الحلا الزراعية. جميع الحقوق محفوظة.`,
+    },
+  },
+  en: {
+    metaTitle: 'Al-Hala Agricultural Company | Boiled White Cheese',
+    companyName: 'Al-Hala Agricultural Co.',
+    productName: 'Boiled White Cheese',
+    tagline: "Prepared from fresh pasteurized cow's milk",
+    heritageClaim: 'Traditional recipe',
+    naturalClaim: '100% Natural',
+    location: 'Palestine · Hebron · Dura',
+    storageNote: 'Store away from sunlight and moisture',
+    nav: {
+      home: 'Home',
+      product: 'Product & Specs',
+      quality: 'Quality',
+      contact: 'Contact',
+      orderNow: 'Order Now',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+      mainNavLabel: 'Main navigation',
+      mobileNavLabel: 'Mobile menu',
+      switchLabel: 'العربية',
+      switchAriaLabel: 'Switch language to Arabic',
+    },
+    hero: {
+      headline: 'Boiled white cheese with authentic stretch and purity',
+      descriptionPrefix: 'Produced by',
+      descriptionSuffix:
+        'Trusted by kunafa shops, bakeries, and wholesale distributors for its firm texture, clean milky taste, and natural ingredients.',
+      ctaPrimary: 'Order on WhatsApp',
+      ctaSecondary: 'View Specifications',
+      imageAlt:
+        'Golden hot Palestinian kunafa with stretchy melted boiled white cheese from Al-Hala Agricultural Company',
+    },
+    keySpecs: [
+      {
+        value: '20 kg',
+        label: 'Net Weight',
+        detail: 'Full commercial container including preserving brine',
+      },
+      {
+        value: '11 kg',
+        label: 'Drained Weight',
+        detail: 'Net weight of solid boiled white cheese blocks',
+      },
+      {
+        value: '24%',
+        label: 'Fat Content',
+        detail: 'Rich consistency with reliable elastic melt for baking',
+      },
+      {
+        value: '12 mo',
+        label: 'Shelf Life',
+        detail: 'Valid for one full year from production date',
+      },
+    ],
+    productSection: {
+      kicker: 'Flagship Product · Traditional recipe',
+      heading: 'Boiled white cheese crafted for consistent results',
+      description:
+        "Prepared from fresh pasteurized cow's milk in cleanly cut blocks that deliver dependable texture in hot kunafa trays and daily wholesale supply.",
+      zoomLabel: (caption) => `Enlarge image: ${caption}`,
+      closeLightbox: 'Close image preview',
+      gallery: [
+        {
+          id: 'cheese-blocks',
+          src: IMAGES.cheeseBlocks,
+          alt: 'Neatly arranged pure boiled white cheese blocks produced by Al-Hala Agricultural Company',
+          caption: 'Firm, neatly cut cheese blocks',
+          subtitle: 'Clean bright finish ready for slicing, soaking, and prep',
+        },
+        {
+          id: 'kunafa-tray',
+          src: IMAGES.kunafaTray,
+          alt: 'Golden baked kunafa tray filled with stretchy melted white cheese and crushed pistachios',
+          caption: 'Reliable stretch for kunafa & desserts',
+          subtitle: 'Melts smoothly into long elastic strands without weeping',
+        },
+        {
+          id: 'fresh-milk',
+          src: IMAGES.freshMilk,
+          alt: 'Fresh pasteurized cow milk carafe beside white boiled cheese cubes',
+          caption: "Made from fresh pasteurized cow's milk",
+          subtitle: 'Simple 100% natural ingredients with traditional flavor',
+        },
+      ],
+      cardTitle: 'Official Product Sheet',
+      cardSubtitle:
+        'Verified specifications printed on Al-Hala Agricultural Co. packaging',
+      tabsAriaLabel: 'Product details',
+      tabs: {
+        specs: 'Weights & Specs',
+        ingredients: 'Natural Ingredients',
+        storage: 'Storage Guide',
+      },
+      specRows: [
+        { label: 'Product Name', value: 'Boiled White Cheese' },
+        { label: 'Producer', value: 'Al-Hala Agricultural Company' },
+        { label: 'Net Weight', value: '20 kg' },
+        { label: 'Drained Weight', value: '11 kg' },
+        { label: 'Fat Content', value: '24%' },
+        { label: 'Shelf Life', value: '1 year from production date' },
+        { label: 'Origin', value: 'Palestine · Hebron · Dura' },
+      ],
+      ingredients: [
+        {
+          index: '01.',
+          title: "Fresh pasteurized cow's milk",
+          description:
+            'The sole foundation for our balanced dairy taste and firm white curd.',
+        },
+        {
+          index: '02.',
+          title: 'Pure water',
+          description:
+            'Used across preparation and brining to keep flavor clean and consistent.',
+        },
+        {
+          index: '03.',
+          title: 'Salt & table salt',
+          description:
+            'Measured accurately to balance taste and preserve quality for a full year.',
+        },
+        {
+          index: '04.',
+          title: 'Rennet',
+          description:
+            'Forms the natural curd structure and creates smooth elasticity when heated.',
+        },
+      ],
+      storagePoints: [
+        {
+          number: '01.',
+          title: 'Away from sunlight and moisture',
+          description:
+            'Store away from direct sunlight and moisture to protect packaging integrity and freshness throughout its shelf life.',
+        },
+        {
+          number: '02.',
+          title: 'Keep submerged in brine',
+          description:
+            'Leave cheese blocks submerged in their preserving brine until ready for slicing or soaking.',
+        },
+        {
+          number: '03.',
+          title: 'Desalting before kunafa baking',
+          description:
+            'Slice and soak in fresh water, changing water as needed to reach your preferred saltiness and elastic stretch.',
+        },
+      ],
+    },
+    qualitySection: {
+      kicker: 'Production Standards · 100% Natural',
+      heading: 'Traditional craft and pure ingredients built to last',
+      pillars: [
+        {
+          number: '01.',
+          title: "Fresh pasteurized cow's milk",
+          body: "We produce our boiled white cheese from fresh cow's milk that undergoes complete pasteurization for food safety and dependable flavor in every batch.",
+        },
+        {
+          number: '02.',
+          title: '100% natural ingredients',
+          body: 'A clean, transparent recipe made strictly from fresh pasteurized milk, water, salt, and rennet with no artificial substitutes.',
+        },
+        {
+          number: '03.',
+          title: 'Authentic stretch & texture',
+          body: 'A 24% fat content gives our cheese smooth melting behavior and the classic elastic pull expected in Nabulsi kunafa and hot pastries.',
+        },
+        {
+          number: '04.',
+          title: 'Commercial pack & 1-year shelf life',
+          body: 'Packed at 20 kg net weight (11 kg drained) to serve sweet shops and distributors efficiently with a full year of shelf life.',
+        },
+      ],
+      useCasesLabel: 'Best Suited For',
+      useCasesAriaLabel: 'Customer segments',
+      useCases: [
+        {
+          id: 'kunafa',
+          label: 'Kunafa & Sweets',
+          heading: 'Consistent stretch and balanced taste in every tray',
+          summary:
+            'Crafted specifically so kunafa houses and pastry shops achieve a dependable melt, clean white color, and long elastic pull every service.',
+          points: [
+            'Easy desalting with balanced soaking prior to baking.',
+            'Smooth, even melt powered by 24% fat and fresh pasteurized milk.',
+            'Bright white curd that holds its presentation after syrup.',
+          ],
+        },
+        {
+          id: 'wholesale',
+          label: 'Wholesalers',
+          heading: 'Dependable commercial packaging made for storage',
+          summary:
+            'The 20 kg net / 11 kg drained pack format streamlines transport, pallet handling, and inventory planning across regional retailers.',
+          points: [
+            'One-year shelf life from production when stored away from sun and moisture.',
+            'Complete, clear labeling of weights, fat percentage, and ingredients.',
+            'Direct coordination by phone or WhatsApp for recurring bulk orders.',
+          ],
+        },
+        {
+          id: 'kitchens',
+          label: 'Restaurants & Bakeries',
+          heading: 'Versatile daily staple for savory and sweet menus',
+          summary:
+            'Ideal for flatbreads, fatayer, baked pastries, and hot dishes requiring firm, clean-cutting natural white cheese.',
+          points: [
+            'Uniform blocks that are quick to portion, slice, or crumble daily.',
+            'Clean milky profile that pairs naturally with herbs and fresh dough.',
+            'Consistent local production from Al-Hala Agricultural Co. in Dura, Hebron.',
+          ],
+        },
+      ],
+      inquireCta: 'Inquire About Wholesale Supply',
+    },
+    contactSection: {
+      kicker: 'Direct Contact',
+      heading: 'For orders and wholesale distribution',
+      description:
+        'Our team at Al-Hala Agricultural Company responds directly to sweet shops, retailers, and distributors via phone, WhatsApp, or email.',
+      addressLabel: 'Address',
+      primaryPhoneLabel: 'Phone & WhatsApp',
+      secondaryPhoneLabel: 'Direct Line',
+      emailLabel: 'Email',
+      copy: 'Copy',
+      copied: 'Copied',
+      copyWhatsappAria: 'Copy WhatsApp number',
+      copyPhoneAria: 'Copy phone number',
+      copyEmailAria: 'Copy email address',
+      formTitle: 'Send an order or inquiry',
+      formSubtitlePrefix:
+        'Fill in the details below to prepare a structured message ready to send via WhatsApp to',
+      formSubtitleSuffix: '.',
+      nameLabel: 'Full name or shop name',
+      namePlaceholder: 'e.g. Hebron Sweets Bakery',
+      phoneLabel: 'Phone number',
+      phonePlaceholder: '0599-000000',
+      businessLabel: 'Business type',
+      businessTypes: [
+        'Kunafa & Sweets Shop',
+        'Distributor / Wholesaler',
+        'Restaurant / Bakery',
+        'Personal Order / General Inquiry',
+      ],
+      cityLabel: 'City / Area (optional)',
+      cityPlaceholder: 'e.g. Dura, Hebron',
+      quantityLabel: 'Estimated quantity (optional)',
+      quantityPlaceholder: 'e.g. 5 containers (20 kg net)',
+      notesLabel: 'Additional notes (optional)',
+      notesPlaceholder:
+        'Share your preferred delivery schedule or pricing questions...',
+      errorName: 'Please enter your name or shop name.',
+      errorPhone: 'Please enter a valid phone number.',
+      submitButton: 'Prepare WhatsApp Order',
+      emailAlternative: 'Or email us directly',
+      successTitle: 'Your message is ready',
+      successDescription:
+        'Click below to open WhatsApp with Al-Hala Agricultural Company and send your order details directly.',
+      sendWhatsappNow: 'Open WhatsApp Now',
+      editOrder: 'Edit details',
+      whatsappGreeting: ({
+        name,
+        phone,
+        businessType,
+        city,
+        quantity,
+        notes,
+      }) => {
+        const lines = [
+          'Hello Al-Hala Agricultural Company,',
+          'I would like to inquire about Boiled White Cheese.',
+          `Name: ${name}`,
+          `Phone: ${phone}`,
+          `Business Type: ${businessType}`,
+        ];
+        if (city) lines.push(`City / Area: ${city}`);
+        if (quantity) lines.push(`Quantity: ${quantity}`);
+        if (notes) lines.push(`Notes: ${notes}`);
+        return lines.join('\n');
+      },
+    },
+    footer: {
+      rights: (year) =>
+        `© ${year} Al-Hala Agricultural Company. All rights reserved.`,
+    },
+  },
+};

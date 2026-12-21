@@ -1,0 +1,6 @@
+{
+  "name": "شركة الحلا الزراعية",
+  "description": "الصفحة الرسمية لشركة الحلا الزراعية في فلسطين - الخليل - دورا، لإنتاج الجبنة البيضاء المغلية المحضرة من حليب بقري طازج ومبستر.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
