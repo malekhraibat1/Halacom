@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { Header } from './components/Header';
 import { ProductSpecsSection } from './components/ProductSpecsSection';
+import { InteractiveGallerySection } from './components/InteractiveGallerySection';
+import { JourneyProcessSection } from './components/JourneyProcessSection';
+import { ProductsCatalogSection } from './components/ProductsCatalogSection';
 import { QualitySection } from './components/QualitySection';
 import { ContactSection } from './components/ContactSection';
 import { ResilientImage } from './components/ResilientImage';
@@ -126,6 +129,9 @@ export default function App() {
         </section>
 
         <ProductSpecsSection content={content.productSection} />
+        <InteractiveGallerySection content={content.gallerySection} />
+        <JourneyProcessSection language={language} />
+        <ProductsCatalogSection content={content.productsSection} />
         <QualitySection content={content.qualitySection} />
         <ContactSection
           language={language}

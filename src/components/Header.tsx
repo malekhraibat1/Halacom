@@ -13,6 +13,8 @@ export function Header({ content, onToggleLanguage }: HeaderProps) {
   const navLinks = [
     { href: '#hero', label: content.nav.home },
     { href: '#product', label: content.nav.product },
+    { href: '#gallery', label: content.nav.gallery },
+    { href: '#products', label: content.nav.products },
     { href: '#quality', label: content.nav.quality },
     { href: '#contact', label: content.nav.contact },
   ];
@@ -31,7 +33,7 @@ export function Header({ content, onToggleLanguage }: HeaderProps) {
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label={content.nav.mainNavLabel}
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-ink-muted"
+          className="hidden md:flex items-center gap-6 text-sm font-medium text-ink-muted"
         >
           {navLinks.map((item) => (
             <a

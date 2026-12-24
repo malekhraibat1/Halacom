@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { ImageOff } from 'lucide-react';
 
 interface ResilientImageProps {
@@ -6,6 +6,7 @@ interface ResilientImageProps {
   alt: string;
   className?: string;
   loading?: 'eager' | 'lazy';
+  style?: CSSProperties;
 }
 
 export function ResilientImage({
@@ -13,6 +14,7 @@ export function ResilientImage({
   alt,
   className = '',
   loading = 'lazy',
+  style,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -22,6 +24,7 @@ export function ResilientImage({
         role="img"
         aria-label={alt}
         className={`flex flex-col items-center justify-center bg-surface-tint text-ink-muted p-6 text-center ${className}`}
+        style={style}
       >
         <ImageOff className="w-8 h-8 mb-3 opacity-60" strokeWidth={1.5} />
         <p className="text-sm font-medium leading-relaxed max-w-xs">{alt}</p>
@@ -37,6 +40,7 @@ export function ResilientImage({
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
+      style={style}
     />
   );
 }

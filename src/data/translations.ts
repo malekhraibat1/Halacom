@@ -22,6 +22,8 @@ export interface SiteContent {
   nav: {
     home: string;
     product: string;
+    gallery: string;
+    products: string;
     quality: string;
     contact: string;
     orderNow: string;
@@ -123,6 +125,48 @@ export interface SiteContent {
   footer: {
     rights: (year: number) => string;
   };
+  earthZoom: {
+    startJourney: string;
+    skipIntro: string;
+    replayIntro: string;
+    earthTitle: string;
+    zoomMessage: string;
+    factoryBadge: string;
+  };
+  gallerySection: {
+    kicker: string;
+    heading: string;
+    description: string;
+    categories: { id: string; label: string }[];
+    items: {
+      id: string;
+      category: 'factory' | 'farm' | 'products';
+      src: string;
+      alt: string;
+      caption: string;
+      subtitle: string;
+    }[];
+  };
+  productsSection: {
+    kicker: string;
+    heading: string;
+    description: string;
+    addToCart: string;
+    viewCart: string;
+    cartTitle: string;
+    emptyCart: string;
+    total: string;
+    checkoutWhatsapp: string;
+    closeCart: string;
+    items: {
+      id: string;
+      name: string;
+      unit: string;
+      description: string;
+      image: string;
+      badge?: string;
+    }[];
+  };
 }
 
 export const TRANSLATIONS: Record<Language, SiteContent> = {
@@ -138,6 +182,8 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
     nav: {
       home: 'الرئيسية',
       product: 'المنتج والمواصفات',
+      gallery: 'معرض الصور',
+      products: 'المنتجات والسلة',
       quality: 'الجودة',
       contact: 'تواصل معنا',
       orderNow: 'اطلب الآن',
@@ -409,6 +455,105 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
     footer: {
       rights: (year) => `© ${year} شركة الحلا الزراعية. جميع الحقوق محفوظة.`,
     },
+    gallerySection: {
+      kicker: 'معرض الصور التفاعلي',
+      heading: 'جولة بصرية في مرافق الإنتاج والمزرعة ومصنع دورا',
+      description: 'استكشف بيئة العمل ومرافقنا المتطورة في فلسطين - الخليل - دورا، من حقول الحليب الطازج وحتى قوالب الجبنة البيضاء المغلية.',
+      categories: [
+        { id: 'all', label: 'جميع الصور' },
+        { id: 'factory', label: 'مصنع دورا ومرافق الإنتاج' },
+        { id: 'farm', label: 'المزرعة والحقول' },
+        { id: 'products', label: 'منتجات الجبنة والكنافة' },
+      ],
+      items: [
+        {
+          id: 'gallery-factory',
+          category: 'factory',
+          src: IMAGES.factoryInterior,
+          alt: 'منظر داخلي لمصنع ومرافق الإنتاج الحديثة لشركة الحلا الزراعية في دورا',
+          caption: 'خطوط الإنتاج والتعقيم بمصنع دورا',
+          subtitle: 'أحدث أحواض البسترة ومواصفات السلامة الغذائية العالمية',
+        },
+        {
+          id: 'gallery-farm',
+          category: 'farm',
+          src: IMAGES.farmFields,
+          alt: 'مزرعة الأبقار وحقول الحليب الطازج في مرتفعات دورا الخليل',
+          caption: 'مزارع الحليب الطازج في دورا',
+          subtitle: 'مراعٍ خضراء ورعاية بيطرية لضمان أجود أنواع الحليب',
+        },
+        {
+          id: 'gallery-cheese',
+          category: 'products',
+          src: IMAGES.cheeseBlocks,
+          alt: 'قوالب جبنة بيضاء مغلية مرتبة',
+          caption: 'قوالب الجبنة البيضاء المغلية',
+          subtitle: 'وزن صافي 20 كغم وصافٍ مصفى 11 كغم بنسبة دسم 24%',
+        },
+        {
+          id: 'gallery-kunafa',
+          category: 'products',
+          src: IMAGES.kunafaTray,
+          alt: 'صينية كنافة مطاطية ولذيذة',
+          caption: 'مطّة الكنافة الأصيلة',
+          subtitle: 'ذوبان ناعم وخيوط متماسكة لجميع محلات الحلويات',
+        },
+        {
+          id: 'gallery-milk',
+          category: 'products',
+          src: IMAGES.freshMilk,
+          alt: 'حليب طازج ومبستر',
+          caption: 'حليب بقري طازج ومبستر',
+          subtitle: 'المكون الرئيسي الخالي من أي بدائل مصنّعة',
+        },
+      ],
+    },
+    productsSection: {
+      kicker: 'قائمة المنتجات والطلبات',
+      heading: 'اختر احتياجك وأضفه مباشرة إلى السلة',
+      description: 'نوفر عبوات مخصصة لمحلات الكنافة، والموزعين، وتجار الجملة مع إمكانية مراجعة السلة وإرسال الطلب عبر واتساب.',
+      addToCart: 'أضف إلى السلة',
+      viewCart: 'عرض السلة',
+      cartTitle: 'سلة الطلبات',
+      emptyCart: 'سلة الطلبات فارغة حالياً.',
+      total: 'المجموع الإجمالي:',
+      checkoutWhatsapp: 'إرسال الطلب عبر واتساب',
+      closeCart: 'إغلاق',
+      items: [
+        {
+          id: 'prod-1',
+          name: 'عبوة جبنة بيضاء مغلية تجارية (20 كغم)',
+          unit: 'عبوة',
+          description: 'الوزن الصافي 20 كغم (الوزن المصفى 11 كغم)، مع المحلول الملحي الحافظ. صالحة لمدة عام.',
+          image: IMAGES.cheeseBlocks,
+          badge: 'الأكثر طلباً للتجار',
+        },
+        {
+          id: 'prod-2',
+          name: 'صندوق جبنة بيضاء مغلية (تجزئة ممتازة)',
+          unit: 'صندوق',
+          description: 'مناسب للمحلات والمطاعم والمطابخ، قوالب نظيفة وسهلة التقطيع بنسبة دسم 24%.',
+          image: IMAGES.kunafaTray,
+          badge: 'مناسب للمطاعم',
+        },
+        {
+          id: 'prod-3',
+          name: 'حليب بقري طازج ومبستر (5 لتر)',
+          unit: 'عبوة',
+          description: 'حليب نقي 100% خاضع للبسترة لضمان أفضل طعم وجودة للمنتجات اليومية.',
+          image: IMAGES.freshMilk,
+          badge: 'طازج يومياً',
+        },
+      ],
+    },
+    earthZoom: {
+      startJourney: 'ابدأ رحلة الانتقال من الفضاء للمصنع',
+      skipIntro: 'تخطي العرض وانتقل للموقع',
+      replayIntro: 'إعادة عرض رحلة الكرة الأرضية',
+      earthTitle: 'الكرة الأرضية من الفضاء الخارجي',
+      zoomMessage: 'جاري النزول السلس نحو فلسطين · الخليل · دورا — مقر شركة الحلا الزراعية',
+      factoryBadge: 'مقر الإنتاج والمصنع الرئيسي',
+    },
   },
   en: {
     metaTitle: 'Al-Hala Agricultural Company | Boiled White Cheese',
@@ -422,6 +567,8 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
     nav: {
       home: 'Home',
       product: 'Product & Specs',
+      gallery: 'Gallery',
+      products: 'Products & Cart',
       quality: 'Quality',
       contact: 'Contact',
       orderNow: 'Order Now',
@@ -695,6 +842,105 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
     footer: {
       rights: (year) =>
         `© ${year} Al-Hala Agricultural Company. All rights reserved.`,
+    },
+    gallerySection: {
+      kicker: 'Interactive Gallery',
+      heading: 'Visual tour of our farm, factory, and dairy products',
+      description: 'Explore our modern facilities and pastoral farm in Dura, Hebron, Palestine — from fresh milk pastures to packaged boiled white cheese.',
+      categories: [
+        { id: 'all', label: 'All Photos' },
+        { id: 'factory', label: 'Dura Plant & Facility' },
+        { id: 'farm', label: 'Pastoral Farm' },
+        { id: 'products', label: 'Cheese & Kunafa' },
+      ],
+      items: [
+        {
+          id: 'gallery-factory',
+          category: 'factory',
+          src: IMAGES.factoryInterior,
+          alt: 'Interior view of the modern dairy processing plant in Dura by Al-Hala Agricultural Co.',
+          caption: 'Dura Plant Production Lines',
+          subtitle: 'Advanced pasteurization vats meeting international food safety standards',
+        },
+        {
+          id: 'gallery-farm',
+          category: 'farm',
+          src: IMAGES.farmFields,
+          alt: 'Dairy farm and fresh milk pastures in the hills of Dura, Hebron',
+          caption: 'Fresh Milk Farm in Dura',
+          subtitle: 'Green pastures and professional veterinary care ensuring top quality milk',
+        },
+        {
+          id: 'gallery-cheese',
+          category: 'products',
+          src: IMAGES.cheeseBlocks,
+          alt: 'Neatly arranged boiled white cheese blocks',
+          caption: 'Boiled White Cheese Blocks',
+          subtitle: '20 kg net weight / 11 kg drained with 24% fat content',
+        },
+        {
+          id: 'gallery-kunafa',
+          category: 'products',
+          src: IMAGES.kunafaTray,
+          alt: 'Stretchy delicious kunafa tray',
+          caption: 'Authentic Kunafa Stretch',
+          subtitle: 'Smooth melting and elastic strands for sweet shops',
+        },
+        {
+          id: 'gallery-milk',
+          category: 'products',
+          src: IMAGES.freshMilk,
+          alt: 'Fresh pasteurized milk',
+          caption: "Fresh Pasteurized Cow's Milk",
+          subtitle: 'The essential natural base with no artificial substitutes',
+        },
+      ],
+    },
+    productsSection: {
+      kicker: 'Product Catalog & Orders',
+      heading: 'Select products & add directly to your cart',
+      description: 'We supply customized packages for kunafa shops, distributors, and wholesalers with easy cart review and WhatsApp checkout.',
+      addToCart: 'Add to Cart',
+      viewCart: 'View Cart',
+      cartTitle: 'Shopping Cart',
+      emptyCart: 'Your cart is currently empty.',
+      total: 'Total Amount:',
+      checkoutWhatsapp: 'Send Order via WhatsApp',
+      closeCart: 'Close',
+      items: [
+        {
+          id: 'prod-1',
+          name: 'Commercial Boiled White Cheese (20 kg)',
+          unit: 'container',
+          description: '20 kg net weight (11 kg drained) with preserving brine. 1 year shelf life.',
+          image: IMAGES.cheeseBlocks,
+          badge: 'Wholesale Bestseller',
+        },
+        {
+          id: 'prod-2',
+          name: 'Premium Boiled White Cheese Box',
+          unit: 'box',
+          description: 'Ideal for restaurants and kitchens, clean blocks with 24% fat content.',
+          image: IMAGES.kunafaTray,
+          badge: 'Best for Kitchens',
+        },
+        {
+          id: 'prod-3',
+          name: "Fresh Pasteurized Cow's Milk (5 L)",
+          unit: 'pack',
+          description: '100% pure pasteurized milk ensuring top flavor and quality.',
+          image: IMAGES.freshMilk,
+          badge: 'Daily Fresh',
+        },
+      ],
+    },
+    earthZoom: {
+      startJourney: 'Start Space-to-Factory Journey',
+      skipIntro: 'Skip to Location',
+      replayIntro: 'Replay Earth Space Zoom',
+      earthTitle: 'Planet Earth from Outer Space',
+      zoomMessage: 'Smooth descent from space to Palestine · Hebron · Dura — Al-Hala Agricultural Co.',
+      factoryBadge: 'Main Production Plant & Facility',
     },
   },
 };
