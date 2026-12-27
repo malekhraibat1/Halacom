@@ -1,5 +1,5 @@
 export const COMPANY = {
-  email: 'alhala.company@yahoo.com',
+  email: 'alhala.company.yaser@gmail.com',
   primaryPhone: {
     display: '0599-783225',
     tel: '+970599783225',
@@ -19,6 +19,7 @@ export const IMAGES = {
   farmFields: '/src/assets/images/farm_dura_fields_1798147422543.jpg',
   factoryInterior: '/src/assets/images/factory_dura_interior_1798147423112.jpg',
   labTesting: '/src/assets/images/lab_testing_milk_1798148811656.jpg',
+  logo: '/src/assets/images/alhala_realistic_logo_1798384981560.jpg',
 } as const;
 
 export type UseCaseId = 'kunafa' | 'wholesale' | 'kitchens';

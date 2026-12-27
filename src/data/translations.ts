@@ -167,6 +167,26 @@ export interface SiteContent {
       badge?: string;
     }[];
   };
+  estimatorSection: {
+    kicker: string;
+    heading: string;
+    description: string;
+    sliderLabel: string;
+    traysUnit: string;
+    resultTitle: string;
+    resultDesc: (containers: number, weightKg: number) => string;
+    orderCta: string;
+  };
+  testimonialsSection: {
+    kicker: string;
+    heading: string;
+    reviews: {
+      quote: string;
+      author: string;
+      role: string;
+      location: string;
+    }[];
+  };
 }
 
 export const TRANSLATIONS: Record<Language, SiteContent> = {
@@ -543,6 +563,40 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
           description: 'حليب نقي 100% خاضع للبسترة لضمان أفضل طعم وجودة للمنتجات اليومية.',
           image: IMAGES.freshMilk,
           badge: 'طازج يومياً',
+        },
+      ],
+    },
+    estimatorSection: {
+      kicker: 'حاسبة التوريد للتجار',
+      heading: 'احسب كمية الجبنة المناسبة لإنتاج الكنافة والمعجنات يومياً',
+      description: 'أدخل عدد صواني الكنافة أو الوجبات التي تحضرها يومياً لنقترح عليك عدد العبوات التجارية (20 كغم) المطلوبة.',
+      sliderLabel: 'عدد صواني الكنافة اليومية:',
+      traysUnit: 'صينية / يومياً',
+      resultTitle: 'الكمية المقترحة للتوريد الأسبوعي:',
+      resultDesc: (c, w) => `تحتاج تقريباً إلى ${c} عبوات تجارية (وزن مصفى إجمالي ${w} كغم) لتغطية احتياجات عملك بكفاءة ودون انقطاع.`,
+      orderCta: 'اطلب الكمية المقترحة الآن عبر واتساب',
+    },
+    testimonialsSection: {
+      kicker: 'آراء الشركاء والخبراء',
+      heading: 'ما يقوله شيفات الكنافة وموزعو الجملة عن جبنة الحلا',
+      reviews: [
+        {
+          quote: 'جبنة الحلا هي الخيار الأول في محلنا، مطّة طويلة لا تنقطع وقوام متماسك وذوبان ناعم يعجب جميع الزبائن.',
+          author: 'أبو أحمد التميمي',
+          role: 'معلم كنافة وحلويات',
+          location: 'الخليل',
+        },
+        {
+          quote: 'التغليف بعبوة 20 كغم مع المحلول الملحي الحافظ والصلاحية لعام كامل وفّرت علينا الكثير في التخزين والتوزيع.',
+          author: 'مهند الشريف',
+          role: 'موزع معتمد',
+          location: 'دورا - الخليل',
+        },
+        {
+          quote: 'نقاء الحليب الطازج المبستر يظهر بوضوح في النكهة البلدية الأصيلة. أفضل جبنة بيضاء مغلية في فلسطين.',
+          author: 'شيف خالد القواسمي',
+          role: 'مسؤول مطبخ معجنات',
+          location: 'بيت لحم',
         },
       ],
     },
@@ -931,6 +985,40 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
           description: '100% pure pasteurized milk ensuring top flavor and quality.',
           image: IMAGES.freshMilk,
           badge: 'Daily Fresh',
+        },
+      ],
+    },
+    estimatorSection: {
+      kicker: 'Wholesale Quantity Estimator',
+      heading: 'Calculate your required cheese supply for daily baking',
+      description: 'Enter your daily kunafa trays or pastry batches to estimate the recommended commercial containers needed.',
+      sliderLabel: 'Daily Kunafa Trays:',
+      traysUnit: 'trays / day',
+      resultTitle: 'Recommended Weekly Supply:',
+      resultDesc: (c, w) => `You need approximately ${c} commercial containers (${w} kg total drained weight) to keep your operations running smoothly.`,
+      orderCta: 'Order Recommended Supply via WhatsApp',
+    },
+    testimonialsSection: {
+      kicker: 'Partner & Chef Reviews',
+      heading: 'What kunafa masters and wholesalers say about Al-Hala cheese',
+      reviews: [
+        {
+          quote: 'Al-Hala cheese is our #1 choice. Long elastic stretch, firm structure, and smooth melt that pleases every customer.',
+          author: 'Abu Ahmad Al-Tamimi',
+          role: 'Master Kunafa Chef',
+          location: 'Hebron',
+        },
+        {
+          quote: 'The 20kg commercial pack with preserving brine and 1-year shelf life made our inventory and distribution effortless.',
+          author: 'Muhannad Al-Sharif',
+          role: 'Authorized Distributor',
+          location: 'Dura, Hebron',
+        },
+        {
+          quote: "The purity of fresh pasteurized milk shines through in the authentic country flavor. The best boiled white cheese in Palestine.",
+          author: 'Chef Khaled Al-Qawasmi',
+          role: 'Pastry Kitchen Manager',
+          location: 'Bethlehem',
         },
       ],
     },

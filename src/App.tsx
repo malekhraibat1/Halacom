@@ -5,9 +5,12 @@ import { ProductSpecsSection } from './components/ProductSpecsSection';
 import { InteractiveGallerySection } from './components/InteractiveGallerySection';
 import { JourneyProcessSection } from './components/JourneyProcessSection';
 import { ProductsCatalogSection } from './components/ProductsCatalogSection';
+import { WholesaleEstimatorSection } from './components/WholesaleEstimatorSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import { QualitySection } from './components/QualitySection';
 import { ContactSection } from './components/ContactSection';
 import { ResilientImage } from './components/ResilientImage';
+import { CompanyLogo } from './components/CompanyLogo';
 import { COMPANY, IMAGES } from './data/company';
 import { TRANSLATIONS, type Language } from './data/translations';
 
@@ -132,6 +135,8 @@ export default function App() {
         <InteractiveGallerySection content={content.gallerySection} />
         <JourneyProcessSection language={language} />
         <ProductsCatalogSection content={content.productsSection} />
+        <WholesaleEstimatorSection content={content.estimatorSection} />
+        <TestimonialsSection content={content.testimonialsSection} />
         <QualitySection content={content.qualitySection} />
         <ContactSection
           language={language}
@@ -143,13 +148,16 @@ export default function App() {
       {/* Quiet Footer */}
       <footer className="border-t border-border-hairline bg-canvas py-10">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1">
-            <p className="font-display text-xl font-bold text-ink">
-              {content.companyName}
-            </p>
-            <p className="text-sm text-ink-muted">
-              {content.productName} · {content.location}
-            </p>
+          <div className="flex items-center gap-3">
+            <CompanyLogo className="w-11 h-11 shadow-xs rounded-lg shrink-0" />
+            <div className="space-y-0.5">
+              <p className="font-display text-xl font-bold text-ink">
+                {content.companyName}
+              </p>
+              <p className="text-sm text-ink-muted">
+                {content.productName} · {content.location}
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-muted">

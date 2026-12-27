@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Globe, Menu, X } from 'lucide-react';
 import type { SiteContent } from '../data/translations';
+import { CompanyLogo } from './CompanyLogo';
 
 interface HeaderProps {
   content: SiteContent;
@@ -22,12 +23,13 @@ export function Header({ content, onToggleLanguage }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-canvas/95 backdrop-blur-sm border-b border-border-hairline">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single text wordmark */}
+        {/* Zone 1: Logo and Brand Wordmark */}
         <a
           href="#hero"
-          className="font-display text-xl sm:text-2xl font-bold text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
+          className="flex items-center gap-2.5 font-display text-xl sm:text-2xl font-bold text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
         >
-          {content.companyName}
+          <CompanyLogo className="w-10 h-10 shadow-xs rounded-lg shrink-0" />
+          <span>{content.companyName}</span>
         </a>
 
         {/* Zone 2: Clean single-line navigation links */}
