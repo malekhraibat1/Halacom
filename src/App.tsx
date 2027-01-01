@@ -10,11 +10,32 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { QualitySection } from './components/QualitySection';
 import { ContactSection } from './components/ContactSection';
 import { ResilientImage } from './components/ResilientImage';
+import {
+  FaqSection,
+  FloatingWhatsApp,
+  RecipesSection,
+  Reveal,
+  TrustBar,
+  WhereToFindSection,
+  WholesaleOrderForm,
+} from './components/ImprovementSections';
 import { CompanyLogo } from './components/CompanyLogo';
 import { COMPANY, IMAGES } from './data/company';
 import { TRANSLATIONS, type Language } from './data/translations';
 
 const STORAGE_KEY = 'alhala_lang';
+const THEME_KEY = 'alhala_theme';
+
+function getInitialTheme(): 'light' | 'dark' {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    return window.localStorage.getItem(THEME_KEY) === 'dark'
+      ? 'dark'
+      : 'light';
+  } catch {
+    return 'light';
+  }
+}
 
 function getInitialLanguage(): Language {
   if (typeof window === 'undefined') return 'ar';
@@ -29,7 +50,17 @@ function getInitialLanguage(): Language {
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(getInitialLanguage);
+  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const content = TRANSLATIONS[language];
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Ignore storage access errors in restricted frames
+    }
+  }, [theme]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -48,15 +79,22 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink flex flex-col">
-      <Header content={content} onToggleLanguage={handleToggleLanguage} />
+      <Header
+        content={content}
+        theme={theme}
+        onToggleLanguage={handleToggleLanguage}
+        onToggleTheme={() =>
+          setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+        }
+      />
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section id="hero" className="pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <section id="hero" className="pt-6 pb-14 sm:pt-16 sm:pb-20">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
               {/* Hero Copy */}
-              <div className="lg:col-span-5 flex flex-col justify-center">
+              <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-center">
                 <p className="text-sm font-medium text-ink-muted mb-4 flex flex-wrap items-center gap-2">
                   <span>{content.location}</span>
                   <span aria-hidden="true">·</span>
@@ -65,7 +103,7 @@ export default function App() {
                   </span>
                 </p>
 
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-ink leading-[1.2] mb-5">
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-ink leading-[1.25] mb-5">
                   {content.hero.headline}
                 </h1>
 
@@ -80,10 +118,10 @@ export default function App() {
 
                 <div className="flex flex-wrap items-center gap-4">
                   <a
-                    href={`https://wa.me/${COMPANY.primaryPhone.whatsapp}`}
+                    href={`https://wa.me/${COMPANY.primaryPhone.whatsapp}?text=${encodeURIComponent(content.floatingWhatsapp.message)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-brand hover:bg-brand-hover rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-white bg-brand hover:bg-brand-hover rounded-lg shadow-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>{content.hero.ctaPrimary}</span>
@@ -98,9 +136,9 @@ export default function App() {
               </div>
 
               {/* Hero Focal Image */}
-              <div className="lg:col-span-7">
+              <div className="order-1 lg:order-2 lg:col-span-7 -mx-5 sm:mx-0">
                 <figure className="h-full flex flex-col">
-                  <div className="relative overflow-hidden rounded-xl bg-surface-tint aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[430px]">
+                  <div className="relative overflow-hidden sm:rounded-xl bg-surface-tint aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[430px]">
                     <ResilientImage
                       src={IMAGES.heroKunafa}
                       alt={content.hero.imageAlt}
@@ -131,11 +169,33 @@ export default function App() {
           </div>
         </section>
 
-        <ProductSpecsSection content={content.productSection} />
-        <InteractiveGallerySection content={content.gallerySection} />
+        <TrustBar content={content.trustBar} />
+        <Reveal>
+          <ProductSpecsSection content={content.productSection} />
+        </Reveal>
+        <Reveal>
+          <InteractiveGallerySection content={content.gallerySection} />
+        </Reveal>
         <JourneyProcessSection language={language} />
-        <ProductsCatalogSection content={content.productsSection} />
+        <Reveal>
+          <ProductsCatalogSection content={content.productsSection} />
+        </Reveal>
+        <Reveal>
+          <WholesaleOrderForm
+            content={content.wholesaleForm}
+            products={content.productsSection.items}
+          />
+        </Reveal>
         <WholesaleEstimatorSection content={content.estimatorSection} />
+        <Reveal>
+          <RecipesSection content={content.recipesSection} />
+        </Reveal>
+        <Reveal>
+          <WhereToFindSection content={content.whereToFind} />
+        </Reveal>
+        <Reveal>
+          <FaqSection content={content.faqSection} />
+        </Reveal>
         <TestimonialsSection content={content.testimonialsSection} />
         <QualitySection content={content.qualitySection} />
         <ContactSection
@@ -145,8 +205,10 @@ export default function App() {
         />
       </main>
 
+      <FloatingWhatsApp content={content.floatingWhatsapp} />
+
       {/* Quiet Footer */}
-      <footer className="border-t border-border-hairline bg-canvas py-10">
+      <footer className="border-t border-border-hairline bg-canvas pt-10 pb-24 sm:pb-10">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <CompanyLogo className="w-11 h-11 shadow-xs rounded-lg shrink-0" />

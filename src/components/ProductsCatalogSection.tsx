@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { Check, MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { COMPANY } from '../data/company';
 import type { SiteContent } from '../data/translations';
 import { ResilientImage } from './ResilientImage';
@@ -127,7 +127,7 @@ export function ProductsCatalogSection({
                 key={product.id}
                 className="group flex flex-col bg-canvas border border-border-hairline rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-shadow"
               >
-                <div className="relative aspect-[4/3] bg-surface-tint overflow-hidden">
+                <div className="relative aspect-[16/10] bg-surface-tint overflow-hidden">
                   <ResilientImage
                     src={product.image}
                     alt={product.name}
@@ -142,21 +142,41 @@ export function ProductsCatalogSection({
 
                 <div className="p-6 flex flex-col justify-between flex-1">
                   <div>
-                    <h3 className="text-lg font-semibold text-ink leading-snug mb-2">
+                    <h3 className="font-display text-xl font-extrabold text-ink leading-snug mb-2">
                       {product.name}
                     </h3>
-                    <p className="text-sm text-ink-muted leading-relaxed mb-6">
+                    {product.weight && (
+                      <p className="inline-block px-3 py-1 mb-3 rounded-full bg-brand-soft text-brand font-bold text-sm tabular-nums">
+                        {product.weight}
+                      </p>
+                    )}
+                    <p className="text-base text-ink-muted leading-relaxed mb-3">
                       {product.description}
+                    </p>
+                    <p className="text-sm font-medium text-amber-accent mb-6">
+                      {content.priceNote}
                     </p>
                   </div>
 
+                  <div className="mt-auto space-y-2.5">
+                  <a
+                    href={`https://wa.me/${COMPANY.primaryPhone.whatsapp}?text=${encodeURIComponent(
+                      `${product.name} — ${content.orderWhatsapp}`
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 text-base font-semibold rounded-lg bg-brand text-white hover:bg-brand-hover transition-colors"
+                  >
+                    <MessageCircle className="w-5 h-5" aria-hidden="true" />
+                    <span>{content.orderWhatsapp}</span>
+                  </a>
                   <button
                     type="button"
                     onClick={() => addToCart(product)}
                     className={`inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 text-sm font-semibold rounded-lg transition-all ${
                       isJustAdded
                         ? 'bg-emerald-600 text-white'
-                        : 'bg-brand text-white hover:bg-brand-hover'
+                        : 'bg-surface text-brand border-2 border-brand hover:bg-brand-soft'
                     }`}
                   >
                     {isJustAdded ? (
@@ -171,6 +191,7 @@ export function ProductsCatalogSection({
                       </>
                     )}
                   </button>
+                  </div>
                 </div>
               </div>
             );

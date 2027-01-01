@@ -32,3 +32,19 @@ export const IMAGES = {
 } as const;
 
 export type UseCaseId = 'kunafa' | 'wholesale' | 'kitchens';
+
+export const SITE_URL = 'https://alhalacompany.com';
+
+/**
+ * نقاط البيع المؤكدة. اتركها فارغة حتى يؤكد مالك أسماء/عناوين حقيقية؛
+ * قسم «وين بتلاقينا» يعرض صيغة توزيع عامة ما دامت القائمة فارغة.
+ * Confirmed sales points only — keep empty until real names/addresses
+ * are confirmed; the section shows a general distribution note meanwhile.
+ */
+export interface SalesPoint {
+  name: string;
+  city: string;
+  note?: string;
+}
+
+export const SALES_POINTS: SalesPoint[] = [];

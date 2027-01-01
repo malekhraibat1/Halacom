@@ -14,6 +14,7 @@ export function InteractiveGallerySection({
   const [selectedImage, setSelectedImage] = useState<
     SiteContent['gallerySection']['items'][0] | null
   >(null);
+  const [zoomed, setZoomed] = useState(false);
 
   const filteredItems =
     activeCategory === 'all'
@@ -75,7 +76,7 @@ export function InteractiveGallerySection({
         </div>
 
         {/* Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
           {filteredItems.map((item) => (
             <figure
               key={item.id}
@@ -83,8 +84,8 @@ export function InteractiveGallerySection({
             >
               <button
                 type="button"
-                onClick={() => setSelectedImage(item)}
-                className="relative block w-full overflow-hidden bg-surface-tint aspect-[16/10] text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                onClick={() => { setSelectedImage(item); setZoomed(false); }}
+                className="relative block w-full overflow-hidden bg-surface-tint aspect-[4/3] text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 aria-label={`تكبير صورة: ${item.caption}`}
               >
                 <ResilientImage
@@ -92,7 +93,7 @@ export function InteractiveGallerySection({
                   alt={item.alt}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute bottom-3 end-3 inline-flex items-center justify-center w-9 h-9 rounded-md bg-ink/75 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-xs">
+                <span className="absolute bottom-3 end-3 inline-flex items-center justify-center w-10 h-10 rounded-md bg-ink/75 text-white opacity-100 sm:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity backdrop-blur-xs">
                   <Expand className="w-4 h-4" aria-hidden="true" />
                 </span>
               </button>
@@ -132,11 +133,22 @@ export function InteractiveGallerySection({
             >
               <X className="w-5 h-5" />
             </button>
-            <ResilientImage
-              src={selectedImage.src}
-              alt={selectedImage.alt}
-              className="w-full max-h-[75vh] object-contain bg-ink"
-            />
+            <button
+              type="button"
+              onClick={() => setZoomed((z) => !z)}
+              aria-pressed={zoomed}
+              className={`block w-full overflow-hidden bg-ink ${
+                zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
+              }`}
+            >
+              <ResilientImage
+                src={selectedImage.src}
+                alt={selectedImage.alt}
+                className={`w-full max-h-[75vh] object-contain transition-transform duration-300 ${
+                  zoomed ? 'scale-150' : 'scale-100'
+                }`}
+              />
+            </button>
             <div className="px-6 py-4 bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-border-hairline">
               <p className="text-base font-semibold text-ink">
                 {selectedImage.caption}
