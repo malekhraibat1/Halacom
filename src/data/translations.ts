@@ -33,6 +33,8 @@ export interface SiteContent {
     mobileNavLabel: string;
     switchLabel: string;
     switchAriaLabel: string;
+    recipes: string;
+    faq: string;
   };
   hero: {
     headline: string;
@@ -125,6 +127,60 @@ export interface SiteContent {
   footer: {
     rights: (year: number) => string;
   };
+  trustBar: {
+    items: { title: string; detail: string }[];
+  };
+  floatingWhatsapp: {
+    label: string;
+    message: string;
+  };
+  themeToggle: {
+    toDark: string;
+    toLight: string;
+  };
+  wholesaleForm: {
+    kicker: string;
+    heading: string;
+    description: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    cityLabel: string;
+    cityPlaceholder: string;
+    productLabel: string;
+    quantityLabel: string;
+    quantityPlaceholder: string;
+    submitButton: string;
+    errorName: string;
+    message: (data: {
+      name: string;
+      city: string;
+      product: string;
+      quantity: string;
+    }) => string;
+  };
+  whereToFind: {
+    kicker: string;
+    heading: string;
+    description: string;
+    emptyNote: string;
+    cta: string;
+  };
+  recipesSection: {
+    kicker: string;
+    heading: string;
+    description: string;
+    items: {
+      title: string;
+      intro: string;
+      steps: string[];
+      tip: string;
+    }[];
+  };
+  faqSection: {
+    kicker: string;
+    heading: string;
+    items: { question: string; answer: string }[];
+  };
   earthZoom: {
     startJourney: string;
     skipIntro: string;
@@ -158,6 +214,8 @@ export interface SiteContent {
     total: string;
     checkoutWhatsapp: string;
     closeCart: string;
+    orderWhatsapp: string;
+    priceNote: string;
     items: {
       id: string;
       name: string;
@@ -165,6 +223,7 @@ export interface SiteContent {
       description: string;
       image: string;
       badge?: string;
+      weight?: string;
     }[];
   };
   estimatorSection: {
@@ -213,9 +272,11 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       mobileNavLabel: 'قائمة الجوال',
       switchLabel: 'EN',
       switchAriaLabel: 'التبديل إلى اللغة الإنجليزية',
+      recipes: 'وصفات',
+      faq: 'أسئلة شائعة',
     },
     hero: {
-      headline: 'جبنة بيضاء مغلية، بمطّة أصيلة وجودة ع الأصول',
+      headline: 'جبنة بيضاء مغلية بمطّة أصيلة',
       descriptionPrefix: 'من إنتاج',
       descriptionSuffix:
         'الخيار الموثوق لمحلات الكنافة والحلويات والموزعين بفضل قوامها المتماسك ومكوناتها الطبيعية النقية.',
@@ -539,6 +600,8 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       total: 'المجموع الإجمالي:',
       checkoutWhatsapp: 'إرسال الطلب عبر واتساب',
       closeCart: 'إغلاق',
+      orderWhatsapp: 'اطلب عبر واتساب',
+      priceNote: 'السعر يُؤكَّد عند الطلب عبر واتساب',
       items: [
         {
           id: 'prod-1',
@@ -547,6 +610,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
           description: 'الوزن الصافي 20 كغم (الوزن المصفى 11 كغم)، مع المحلول الملحي الحافظ. صالحة لمدة عام.',
           image: IMAGES.cheeseBlocks,
           badge: 'الأكثر طلباً للتجار',
+          weight: '20 كغم صافي · 11 كغم مصفى',
         },
         {
           id: 'prod-2',
@@ -563,6 +627,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
           description: 'حليب نقي 100% خاضع للبسترة لضمان أفضل طعم وجودة للمنتجات اليومية.',
           image: IMAGES.freshMilk,
           badge: 'طازج يومياً',
+          weight: '5 لتر',
         },
       ],
     },
@@ -600,6 +665,139 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
         },
       ],
     },
+    trustBar: {
+      items: [
+        { title: 'طبيعي 100%', detail: 'حليب وماء وملح ومنفحة فقط' },
+        { title: 'حليب بقري مبستر', detail: 'طازج وبسترة كاملة' },
+        { title: 'صلاحية عام كامل', detail: 'من تاريخ الإنتاج' },
+        { title: 'طلب وتوزيع بالجملة', detail: 'تواصل مباشر عبر واتساب' },
+      ],
+    },
+    floatingWhatsapp: {
+      label: 'اطلب عبر واتساب',
+      message:
+        'مرحباً شركة الحلا الزراعية، أرغب بطلب جبنة بيضاء مغلية. المنتج: ____، الكمية: ____، المدينة: ____.',
+    },
+    themeToggle: {
+      toDark: 'تفعيل الوضع الليلي',
+      toLight: 'تفعيل الوضع النهاري',
+    },
+    wholesaleForm: {
+      kicker: 'طلب جملة سريع',
+      heading: 'اطلب كميتك برسالة واتساب جاهزة',
+      description:
+        'عبّئ البيانات الأساسية وسنجهّز لك رسالة منظمة ترسلها مباشرة إلى فريق الشركة.',
+      nameLabel: 'الاسم أو اسم المحل',
+      namePlaceholder: 'مثال: حلويات الخليل',
+      cityLabel: 'المدينة / المنطقة',
+      cityPlaceholder: 'مثال: دورا - الخليل',
+      productLabel: 'المنتج',
+      quantityLabel: 'الكمية',
+      quantityPlaceholder: 'مثال: 5 عبوات',
+      submitButton: 'إرسال الطلب عبر واتساب',
+      errorName: 'يرجى إدخال الاسم أو اسم المحل.',
+      message: ({ name, city, product, quantity }) => {
+        const lines = [
+          'مرحباً شركة الحلا الزراعية،',
+          'أرغب بطلب جملة:',
+          `الاسم: ${name}`,
+          `المنتج: ${product}`,
+        ];
+        if (quantity) lines.push(`الكمية: ${quantity}`);
+        if (city) lines.push(`المدينة / المنطقة: ${city}`);
+        lines.push('يرجى إفادتنا بالسعر وتفاصيل التوصيل.');
+        return lines.join('\n');
+      },
+    },
+    whereToFind: {
+      kicker: 'التوزيع',
+      heading: 'وين بتلاقينا؟',
+      description:
+        'ننتج في دورا - الخليل، وننسّق طلبات الجملة والتوزيع للمحلات والتجار مباشرة عبر الهاتف وواتساب.',
+      emptyNote:
+        'قائمة نقاط البيع المعتمدة قيد التحديث. للطلب أو الاستفسار عن أقرب نقطة توزيع، تواصل معنا وسندلّك.',
+      cta: 'اسأل عن أقرب نقطة توزيع',
+    },
+    recipesSection: {
+      kicker: 'وصفات بالجبنة البيضاء المغلية',
+      heading: 'من صينية الكنافة إلى الفطائر',
+      description:
+        'أفكار عامة لتحضير أطباق معروفة بالجبنة البيضاء المغلية، بعد تحليتها بالنقع حسب الذوق.',
+      items: [
+        {
+          title: 'كنافة نابلسية بالجبنة',
+          intro:
+            'الطبق الأشهر للجبنة البيضاء المغلية، بمطّة طويلة وقشرة ذهبية مقرمشة.',
+          steps: [
+            'حلّي شرائح الجبنة بنقعها في ماء نقي مع تبديل الماء حتى تصل الملوحة لذوقك، ثم صفّها جيداً.',
+            'افرد عجينة الكنافة المفروكة بالسمن في صينية، ووزّع الجبنة فوقها بطبقة متساوية.',
+            'اخبز على نار هادئة مع تدوير الصينية حتى تحمرّ الأطراف وتذوب الجبنة.',
+            'اقلّبها على طبق التقديم، واسقها بالقطر الساخن، وزيّنها بالفستق الحلبي.',
+          ],
+          tip: 'تصفية الجبنة جيداً بعد النقع تحافظ على قرمشة الكنافة وتمنع انفصال السوائل.',
+        },
+        {
+          title: 'فطائر ومعجنات بالجبنة',
+          intro:
+            'حشوة متماسكة سهلة التقطيع والبشر للفطائر والمناقيش والبرك.',
+          steps: [
+            'ابشر الجبنة أو فتّتها بعد تحليتها وتصفيتها، واخلطها مع بقدونس أو نعناع حسب الذوق.',
+            'احشُ أقراص العجين وأغلق أطرافها جيداً حتى لا تتسرب الحشوة.',
+            'اخبز في فرن ساخن حتى ينتفخ العجين ويحمرّ وجهه.',
+            'قدّمها ساخنة لتستمتع بذوبان الجبنة ومطّتها.',
+          ],
+          tip: 'إضافة رشة سمسم أو حبة البركة على الوجه تمنح نكهة وشكلاً أجمل.',
+        },
+        {
+          title: 'قطايف وحلويات مقلية بالجبنة',
+          intro:
+            'حشوة حلوة مالحة متوازنة للقطايف والحلويات الشرقية الموسمية.',
+          steps: [
+            'حلّي الجبنة بالنقع ثم صفّها وفتّتها ناعماً.',
+            'احشُ أقراص القطايف وأغلقها بإحكام من الأطراف.',
+            'اقلها في زيت ساخن حتى تذهبّ، أو اخبزها لخيار أخف.',
+            'غمّسها سريعاً في قطر بارد وقدّمها فوراً.',
+          ],
+          tip: 'إغلاق الأطراف جيداً وتصفية الجبنة يمنعان فتح القطايف أثناء القلي.',
+        },
+      ],
+    },
+    faqSection: {
+      kicker: 'أسئلة شائعة',
+      heading: 'كل ما تريد معرفته قبل الطلب',
+      items: [
+        {
+          question: 'كيف أحفظ الجبنة البيضاء المغلية؟',
+          answer:
+            'تحفظ بعيداً عن أشعة الشمس والرطوبة، وتبقى القوالب مغمورة في المحلول الملحي الحافظ حتى وقت التحضير أو التقطيع. مدة الصلاحية عام كامل من تاريخ الإنتاج.',
+        },
+        {
+          question: 'كيف أجهّز الجبنة للكنافة؟',
+          answer:
+            'تُقطع الشرائح وتُنقع في ماء نقي مع تبديله حسب درجة الملوحة المطلوبة، ثم تُصفّى جيداً قبل فردها على الكنافة للحصول على مطّة متماسكة ونكهة متوازنة.',
+        },
+        {
+          question: 'ما هي أوزان العبوات ونسبة الدسم؟',
+          answer:
+            'العبوة التجارية وزنها الصافي 20 كغم والوزن المصفى 11 كغم، ونسبة الدسم 24%.',
+        },
+        {
+          question: 'هل يوجد توصيل أو توزيع لمدينتي؟',
+          answer:
+            'ننسّق طلبات الجملة والتوزيع للمحلات والتجار مباشرة. تواصل معنا عبر واتساب أو الهاتف لمعرفة إمكانية التوصيل إلى مدينتك ومواعيده.',
+        },
+        {
+          question: 'ما الحد الأدنى لطلب الجملة وما الأسعار؟',
+          answer:
+            'تختلف الكميات والأسعار حسب المنتج والمدينة. تواصل معنا عبر واتساب وسنؤكد لك الحد الأدنى والسعر وتفاصيل التوصيل قبل تأكيد الطلب.',
+        },
+        {
+          question: 'من ماذا تُصنع الجبنة؟',
+          answer:
+            'من حليب بقري طازج ومبستر مع الماء والملح والمنفحة فقط، دون بدائل مصنّعة.',
+        },
+      ],
+    },
     earthZoom: {
       startJourney: 'ابدأ رحلة الانتقال من الفضاء للمصنع',
       skipIntro: 'تخطي العرض وانتقل للموقع',
@@ -632,9 +830,11 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       mobileNavLabel: 'Mobile menu',
       switchLabel: 'العربية',
       switchAriaLabel: 'Switch language to Arabic',
+      recipes: 'Recipes',
+      faq: 'FAQ',
     },
     hero: {
-      headline: 'Boiled white cheese with authentic stretch and purity',
+      headline: 'Boiled white cheese, authentic stretch',
       descriptionPrefix: 'Produced by',
       descriptionSuffix:
         'Trusted by kunafa shops, bakeries, and wholesale distributors for its firm texture, clean milky taste, and natural ingredients.',
@@ -961,6 +1161,8 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       total: 'Total Amount:',
       checkoutWhatsapp: 'Send Order via WhatsApp',
       closeCart: 'Close',
+      orderWhatsapp: 'Order on WhatsApp',
+      priceNote: 'Price confirmed when ordering on WhatsApp',
       items: [
         {
           id: 'prod-1',
@@ -969,6 +1171,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
           description: '20 kg net weight (11 kg drained) with preserving brine. 1 year shelf life.',
           image: IMAGES.cheeseBlocks,
           badge: 'Wholesale Bestseller',
+          weight: '20 kg net · 11 kg drained',
         },
         {
           id: 'prod-2',
@@ -985,6 +1188,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
           description: '100% pure pasteurized milk ensuring top flavor and quality.',
           image: IMAGES.freshMilk,
           badge: 'Daily Fresh',
+          weight: '5 L',
         },
       ],
     },
@@ -1019,6 +1223,139 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
           author: 'Chef Khaled Al-Qawasmi',
           role: 'Pastry Kitchen Manager',
           location: 'Bethlehem',
+        },
+      ],
+    },
+    trustBar: {
+      items: [
+        { title: '100% Natural', detail: 'Milk, water, salt & rennet only' },
+        { title: 'Pasteurized Cow Milk', detail: 'Fresh, fully pasteurized' },
+        { title: 'One-Year Shelf Life', detail: 'From production date' },
+        { title: 'Wholesale Orders', detail: 'Direct contact on WhatsApp' },
+      ],
+    },
+    floatingWhatsapp: {
+      label: 'Order on WhatsApp',
+      message:
+        'Hello Al-Hala Agricultural Company, I would like to order boiled white cheese. Product: ____, Quantity: ____, City: ____.',
+    },
+    themeToggle: {
+      toDark: 'Switch to dark mode',
+      toLight: 'Switch to light mode',
+    },
+    wholesaleForm: {
+      kicker: 'Quick Wholesale Order',
+      heading: 'Order your quantity with a ready WhatsApp message',
+      description:
+        'Fill in the basics and we will prepare a structured message you can send directly to our team.',
+      nameLabel: 'Name or shop name',
+      namePlaceholder: 'e.g. Hebron Sweets',
+      cityLabel: 'City / Area',
+      cityPlaceholder: 'e.g. Dura, Hebron',
+      productLabel: 'Product',
+      quantityLabel: 'Quantity',
+      quantityPlaceholder: 'e.g. 5 containers',
+      submitButton: 'Send Order via WhatsApp',
+      errorName: 'Please enter your name or shop name.',
+      message: ({ name, city, product, quantity }) => {
+        const lines = [
+          'Hello Al-Hala Agricultural Company,',
+          'I would like to place a wholesale order:',
+          `Name: ${name}`,
+          `Product: ${product}`,
+        ];
+        if (quantity) lines.push(`Quantity: ${quantity}`);
+        if (city) lines.push(`City / Area: ${city}`);
+        lines.push('Please share pricing and delivery details.');
+        return lines.join('\n');
+      },
+    },
+    whereToFind: {
+      kicker: 'Distribution',
+      heading: 'Where to find us',
+      description:
+        'We produce in Dura, Hebron, and coordinate wholesale and distribution orders for shops and traders directly by phone and WhatsApp.',
+      emptyNote:
+        'Our list of approved sales points is being updated. Contact us to order or ask about the nearest distribution point.',
+      cta: 'Ask about the nearest distribution point',
+    },
+    recipesSection: {
+      kicker: 'Recipes with Boiled White Cheese',
+      heading: 'From kunafa trays to savory pastries',
+      description:
+        'General ideas for well-known dishes made with boiled white cheese, desalted by soaking to taste first.',
+      items: [
+        {
+          title: 'Nabulsi Kunafa with Cheese',
+          intro:
+            'The most famous use for boiled white cheese, with a long stretch and a crisp golden crust.',
+          steps: [
+            'Desalt the cheese slices by soaking in fresh water, changing the water until the saltiness suits your taste, then drain well.',
+            'Spread shredded kunafa dough rubbed with ghee in a tray and cover evenly with the cheese.',
+            'Bake over low heat, rotating the tray, until the edges brown and the cheese melts.',
+            'Flip onto a serving plate, pour hot syrup over it, and garnish with crushed pistachio.',
+          ],
+          tip: 'Draining the cheese well after soaking keeps the kunafa crisp and prevents liquid from separating.',
+        },
+        {
+          title: 'Cheese Pastries & Flatbreads',
+          intro:
+            'A firm filling that slices and crumbles easily for fatayer, manakish, and savory pies.',
+          steps: [
+            'Grate or crumble the desalted, drained cheese and mix with parsley or mint to taste.',
+            'Fill dough rounds and seal the edges well so the filling stays inside.',
+            'Bake in a hot oven until the dough puffs and browns on top.',
+            'Serve hot to enjoy the melted, stretchy cheese.',
+          ],
+          tip: 'A sprinkle of sesame or nigella seeds on top adds flavor and a nicer finish.',
+        },
+        {
+          title: 'Qatayef & Fried Cheese Sweets',
+          intro:
+            'A balanced sweet-savory filling for qatayef and seasonal oriental desserts.',
+          steps: [
+            'Desalt the cheese by soaking, then drain and crumble it finely.',
+            'Fill the qatayef discs and seal the edges firmly.',
+            'Fry in hot oil until golden, or bake for a lighter option.',
+            'Dip briefly in cold syrup and serve immediately.',
+          ],
+          tip: 'Sealing the edges well and draining the cheese prevent qatayef from opening while frying.',
+        },
+      ],
+    },
+    faqSection: {
+      kicker: 'Frequently Asked Questions',
+      heading: 'Everything to know before ordering',
+      items: [
+        {
+          question: 'How should I store the boiled white cheese?',
+          answer:
+            'Store it away from sunlight and moisture, keeping the blocks submerged in their preserving brine until slicing or preparation. Shelf life is one full year from the production date.',
+        },
+        {
+          question: 'How do I prepare the cheese for kunafa?',
+          answer:
+            'Slice and soak it in fresh water, changing the water to reach your preferred saltiness, then drain well before spreading over the kunafa for a firm stretch and balanced flavor.',
+        },
+        {
+          question: 'What are the pack weights and fat content?',
+          answer:
+            'The commercial container is 20 kg net weight and 11 kg drained weight, with 24% fat content.',
+        },
+        {
+          question: 'Do you deliver or distribute to my city?',
+          answer:
+            'We coordinate wholesale and distribution orders for shops and traders directly. Contact us on WhatsApp or by phone to check delivery availability and timing for your city.',
+        },
+        {
+          question: 'What is the minimum wholesale order and pricing?',
+          answer:
+            'Quantities and prices vary by product and city. Contact us on WhatsApp and we will confirm the minimum, price, and delivery details before you confirm your order.',
+        },
+        {
+          question: 'What is the cheese made from?',
+          answer:
+            "Fresh pasteurized cow's milk with water, salt, and rennet only, with no artificial substitutes.",
         },
       ],
     },
