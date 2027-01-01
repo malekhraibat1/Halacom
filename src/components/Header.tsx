@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Globe, Menu, Moon, Sun, X } from 'lucide-react';
 import type { SiteContent } from '../data/translations';
 import { CompanyLogo } from './CompanyLogo';
@@ -17,6 +17,14 @@ export function Header({
   onToggleTheme,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const solid = scrolled || mobileOpen;
 
   const navLinks = [
     { href: '#hero', label: content.nav.home },
@@ -30,12 +38,12 @@ export function Header({
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-canvas/95 backdrop-blur-sm border-b border-border-hairline">
+    <header className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${solid ? 'bg-canvas/92 backdrop-blur-xl border-b border-border-hairline shadow-sm' : 'bg-gradient-to-b from-black/45 to-transparent border-b border-transparent'}`}>
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-[4.5rem] flex items-center justify-between gap-6">
         {/* Zone 1: Logo and Brand Wordmark */}
         <a
           href="#hero"
-          className="flex items-center gap-2.5 font-display text-xl sm:text-2xl font-bold text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
+          className={`flex items-center gap-2.5 font-display text-xl sm:text-2xl font-bold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${solid ? 'text-ink' : 'text-[#f7f1e3]'}`}
         >
           <CompanyLogo className="w-12 h-12 shadow-sm rounded-lg shrink-0" />
           <span className="leading-tight">
@@ -49,7 +57,7 @@ export function Header({
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label={content.nav.mainNavLabel}
-          className="hidden lg:flex items-center gap-5 text-sm font-medium text-ink-muted"
+          className={`hidden lg:flex items-center gap-5 text-sm font-medium ${solid ? 'text-ink-muted' : 'text-[#f7f1e3]/90'}`}
         >
           {navLinks.map((item) => (
             <a

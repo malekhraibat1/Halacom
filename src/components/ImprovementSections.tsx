@@ -87,7 +87,7 @@ export function FloatingWhatsApp({
       target="_blank"
       rel="noreferrer"
       aria-label={content.label}
-      className="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-brand hover:bg-brand-hover text-white font-semibold shadow-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand"
+      className="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-brand hover:bg-brand-hover text-white font-semibold shadow-xl ring-2 ring-[#c9a227]/70 ring-offset-2 ring-offset-transparent hover:-translate-y-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand"
     >
       <MessageCircle className="w-5 h-5" aria-hidden="true" />
       <span className="text-sm">{content.label}</span>
