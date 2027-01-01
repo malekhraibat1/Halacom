@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Compass, Play, RotateCcw, SkipForward } from 'lucide-react';
 import type { SiteContent } from '../data/translations';
 import { ResilientImage } from './ResilientImage';
+import earthImage from '../assets/images/earth_space_view_1798147262852.jpg';
 
 interface EarthZoomHeroProps {
   content: SiteContent['earthZoom'];
@@ -10,7 +11,7 @@ interface EarthZoomHeroProps {
 
 type ZoomState = 'space' | 'zooming' | 'arrived';
 
-const EARTH_IMAGE = '/src/assets/images/earth_space_view_1798147262852.jpg';
+const EARTH_IMAGE = earthImage;
 
 export function EarthZoomHero({ content, onComplete }: EarthZoomHeroProps) {
   const [zoomState, setZoomState] = useState<ZoomState>('space');
