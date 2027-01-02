@@ -218,6 +218,15 @@ export interface SiteContent {
     note: string;
     cta: string;
     whatsappMessage: string;
+    offers: { id: string; title: string; detail: string; points: string[]; cta: string }[];
+    farm: {
+      kicker: string;
+      heading: string;
+      description: string;
+      steps: { title: string; detail: string }[];
+      calvesLink: string;
+      orderLink: string;
+    };
   };
   earthZoom: {
     startJourney: string;
@@ -789,7 +798,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       kicker: 'من مزرعتنا',
       heading: 'عجول لحم للبيع — البيع بالكيلو',
       description:
-        'عجول لحم جاهزة للبيع بالكيلو من شركة الحلا الزراعية في دورا - الخليل. للاستفسار عن التوفر والسعر وتفاصيل الشراء، تواصل معنا مباشرة عبر واتساب.',
+        'عجول لحم جاهزة للبيع بالكيلو من شركة الحلا الزراعية في دورا - الخليل. للاستفسار عن التوفر وتفاصيل الشراء، تواصل معنا مباشرة عبر واتساب.',
       badge: 'البيع بالكيلو',
       features: [
         {
@@ -806,10 +815,39 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
             'نسّق معنا عبر واتساب لترتيب المعاينة والوزن والاتفاق على التفاصيل قبل إتمام الشراء.',
         },
       ],
-      note: 'التوفر والتفاصيل تُؤكَّد عند التواصل، والسعر يُعرف بالاستفسار عبر واتساب.',
+      note: 'التوفر والتفاصيل تُؤكَّد عند التواصل، والتفاصيل تُعرف بالاستفسار عبر واتساب.',
       cta: 'استفسر عبر واتساب',
       whatsappMessage:
-        'مرحبًا شركة الحلا الزراعية، بدي أستفسر عن عجول لحم للبيع بالكيلو. الكمية / الوزن المطلوب: ... المدينة: ... يرجى إفادتي بالتوفر والسعر والتفاصيل.',
+        'مرحبًا شركة الحلا الزراعية، بدي أستفسر عن عجول لحم للبيع بالكيلو. الكمية / الوزن المطلوب: ... المدينة: ... يرجى إفادتي بالتوفر والتفاصيل.',
+      offers: [
+        {
+          id: 'calves',
+          title: 'عجول لحم للبيع',
+          detail: 'عجل حي من مزرعتنا، يُباع بالوزن بعد المعاينة والاتفاق على التفاصيل.',
+          points: ['تربية محلية في دورا - الخليل', 'معاينة ووزن قبل الشراء', 'الاستفسار والتنسيق عبر واتساب'],
+          cta: 'اطلب عجلًا حيًا',
+        },
+        {
+          id: 'calf-meat',
+          title: 'لحم عجول بالكيلو',
+          detail: 'لحم عجول يُطلب بالكيلو حسب حاجتك، وتُؤكَّد التفاصيل عند التواصل.',
+          points: ['الطلب بالكيلو', 'اختر الكمية من الخيارات', 'التأكيد والتنسيق عبر واتساب'],
+          cta: 'اطلب لحم عجول',
+        },
+      ],
+      farm: {
+        kicker: 'مزرعتنا',
+        heading: 'عندنا مزرعة أبقار وعجول',
+        description:
+          'من المزرعة إلى المنتج: أبقار الحليب لجبنتنا البيضاء المغلية، وعجول اللحم للبيع بالوزن ولحم العجول بالكيلو — تربية محلية ورعاية وتغذية يومية في دورا - الخليل.',
+        steps: [
+          { title: 'أبقار الحليب', detail: 'حليب بقري طازج لجبنة الحلا البيضاء المغلية.' },
+          { title: 'عجول اللحم', detail: 'عجول تُربّى عندنا وتُعرض للبيع بالوزن أو لحمًا بالكيلو.' },
+          { title: 'رعاية وتغذية', detail: 'اهتمام يومي بالتغذية والرعاية ضمن عملنا الزراعي المحلي.' },
+        ],
+        calvesLink: 'شوف عروض العجول',
+        orderLink: 'اطلب بالخيارات',
+      },
     },
     recipesSection: {
       kicker: 'وصفات بالجبنة البيضاء المغلية',
@@ -1405,7 +1443,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       kicker: 'From our farm',
       heading: 'Beef calves for sale — sold by the kilo',
       description:
-        'Beef calves ready for sale by the kilo from Al-Hala Agricultural Company in Dura, Hebron. For availability, pricing, and purchase details, contact us directly on WhatsApp.',
+        'Beef calves ready for sale by the kilo from Al-Hala Agricultural Company in Dura, Hebron. For availability and purchase details, contact us directly on WhatsApp.',
       badge: 'Sold by the kilo',
       features: [
         {
@@ -1422,10 +1460,39 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
             'Message us on WhatsApp to arrange inspection, weighing, and agreeing the details before purchase.',
         },
       ],
-      note: 'Availability and details are confirmed on contact; pricing is shared on WhatsApp inquiry.',
+      note: 'Availability and details are confirmed on contact; details are shared on WhatsApp inquiry.',
       cta: 'Ask on WhatsApp',
       whatsappMessage:
-        'Hello Al-Hala Agricultural Company, I would like to ask about beef calves sold by the kilo. Quantity / weight needed: ... City: ... Please share availability, pricing, and details.',
+        'Hello Al-Hala Agricultural Company, I would like to ask about beef calves sold by the kilo. Quantity / weight needed: ... City: ... Please share availability and details.',
+      offers: [
+        {
+          id: 'calves',
+          title: 'Beef calves for sale',
+          detail: 'A live calf from our farm, sold by weight after inspection and agreeing the details.',
+          points: ['Locally raised in Dura, Hebron', 'Inspect and weigh before buying', 'Ask and coordinate on WhatsApp'],
+          cta: 'Order a live calf',
+        },
+        {
+          id: 'calf-meat',
+          title: 'Calf meat by the kilo',
+          detail: 'Calf meat ordered by the kilo to suit your need, with details confirmed on contact.',
+          points: ['Ordered by the kilo', 'Pick the quantity from the options', 'Confirmed and coordinated on WhatsApp'],
+          cta: 'Order calf meat',
+        },
+      ],
+      farm: {
+        kicker: 'Our farm',
+        heading: 'We have a cattle & calf farm',
+        description:
+          'From farm to product: dairy cows for our boiled white cheese, and beef calves sold by weight and calf meat by the kilo — locally raised with daily care and feeding in Dura, Hebron.',
+        steps: [
+          { title: 'Dairy cows', detail: 'Fresh cow milk for Al-Hala boiled white cheese.' },
+          { title: 'Beef calves', detail: 'Calves raised with us, offered live by weight or as meat by the kilo.' },
+          { title: 'Care & feeding', detail: 'Daily attention to feeding and care within our local farm work.' },
+        ],
+        calvesLink: 'See the calf offers',
+        orderLink: 'Order with options',
+      },
     },
     recipesSection: {
       kicker: 'Recipes with Boiled White Cheese',

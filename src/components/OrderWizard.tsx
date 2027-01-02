@@ -31,17 +31,19 @@ interface Props {
   content: SiteContent['orderWizard'];
   products: SiteContent['productsSection']['items'];
   calvesName: string;
+  calfMeatName: string;
 }
 
-const PRODUCT_ICONS = [Package, Package, Milk, Beef];
+const PRODUCT_ICONS = [Package, Package, Milk, Beef, Beef];
 
-export function OrderWizard({ content, products, calvesName }: Props) {
+export function OrderWizard({ content, products, calvesName, calfMeatName }: Props) {
   const allProducts = useMemo(
     () => [
       ...products.map((p) => ({ id: p.id, name: p.name, unit: p.unit })),
       { id: 'calves', name: calvesName, unit: content.kgUnit },
+      { id: 'calf-meat', name: calfMeatName, unit: content.kgUnit },
     ],
-    [products, calvesName, content.kgUnit]
+    [products, calvesName, calfMeatName, content.kgUnit]
   );
   const [productId, setProductId] = useState(allProducts[0]?.id ?? '');
   const [quantity, setQuantity] = useState(1);
@@ -55,11 +57,14 @@ export function OrderWizard({ content, products, calvesName }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
 
   const product = allProducts.find((p) => p.id === productId) ?? allProducts[0];
-  const isCalves = productId === 'calves';
-  const quantityOptions = isCalves
-    ? [50, 100, 200, 300, 500]
-    : [1, 2, 5, 10, 20];
-  const step = isCalves ? 10 : 1;
+  const isCalves = productId === 'calves' || productId === 'calf-meat';
+  const quantityOptions =
+    productId === 'calf-meat'
+      ? [5, 10, 20, 50, 100]
+      : isCalves
+        ? [50, 100, 200, 300, 500]
+        : [1, 2, 5, 10, 20];
+  const step = productId === 'calf-meat' ? 5 : isCalves ? 10 : 1;
   const finalCity =
     city === content.otherCity ? customCity.trim() : city;
 
@@ -68,7 +73,7 @@ export function OrderWizard({ content, products, calvesName }: Props) {
       const detail = (e as CustomEvent<{ productId?: string }>).detail;
       if (detail?.productId && allProducts.some((p) => p.id === detail.productId)) {
         setProductId(detail.productId);
-        setQuantity(detail.productId === 'calves' ? 100 : 1);
+        setQuantity(detail.productId === 'calves' || detail.productId === 'calf-meat' ? 100 : 1);
       }
     };
     window.addEventListener(OPEN_ORDER_EVENT, handler);
@@ -77,7 +82,7 @@ export function OrderWizard({ content, products, calvesName }: Props) {
 
   const pickProduct = (id: string) => {
     setProductId(id);
-    setQuantity(id === 'calves' ? 100 : 1);
+    setQuantity(id === 'calves' || id === 'calf-meat' ? 100 : 1);
   };
 
   const send = () => {

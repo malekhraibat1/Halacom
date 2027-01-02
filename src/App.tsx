@@ -149,7 +149,8 @@ export default function App() {
           <OrderWizard
             content={content.orderWizard}
             products={content.productsSection.items}
-            calvesName={content.calvesSection.heading}
+            calvesName={content.calvesSection.offers[0].title}
+            calfMeatName={content.calvesSection.offers[1].title}
           />
         </Reveal>
         <WholesaleEstimatorSection content={content.estimatorSection} />
