@@ -6,6 +6,7 @@ import {
   HeartHandshake,
   Leaf,
   MessageCircle,
+  MapPin,
   Milk,
   Scale,
   Sprout,
@@ -77,6 +78,15 @@ export function CalvesSection({
               <MessageCircle className="w-5 h-5" aria-hidden="true" />
               <span>{content.farm.orderLink}</span>
             </button>
+            <a
+              href="https://www.google.com/maps?q=31.4286070,34.9356963"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-semibold text-brand border-2 border-brand/40 hover:border-brand rounded-full whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              <MapPin className="w-5 h-5" aria-hidden="true" />
+              <span>{content.farm.mapLink}</span>
+            </a>
           </div>
         </div>
       </section>

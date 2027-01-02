@@ -226,6 +226,7 @@ export interface SiteContent {
       steps: { title: string; detail: string }[];
       calvesLink: string;
       orderLink: string;
+      mapLink: string;
     };
   };
   earthZoom: {
@@ -847,6 +848,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
         ],
         calvesLink: 'شوف عروض العجول',
         orderLink: 'اطلب بالخيارات',
+        mapLink: 'موقع المزرعة على الخريطة — دورا، الخليل',
       },
     },
     recipesSection: {
@@ -1492,6 +1494,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
         ],
         calvesLink: 'See the calf offers',
         orderLink: 'Order with options',
+        mapLink: 'Farm location on the map — Dura, Hebron',
       },
     },
     recipesSection: {
