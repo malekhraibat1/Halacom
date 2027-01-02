@@ -20,6 +20,7 @@ import {
   WholesaleOrderForm,
 } from './components/ImprovementSections';
 import { CompanyLogo } from './components/CompanyLogo';
+import { CalvesSection } from './components/CalvesSection';
 import { COMPANY, IMAGES } from './data/company';
 import { TRANSLATIONS, type Language } from './data/translations';
 
@@ -140,6 +141,9 @@ export default function App() {
         <JourneyProcessSection language={language} />
         <Reveal>
           <ProductsCatalogSection content={content.productsSection} />
+        </Reveal>
+        <Reveal>
+          <CalvesSection content={content.calvesSection} />
         </Reveal>
         <Reveal>
           <WholesaleOrderForm
