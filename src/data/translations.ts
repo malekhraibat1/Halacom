@@ -35,6 +35,7 @@ export interface SiteContent {
     switchAriaLabel: string;
     recipes: string;
     faq: string;
+    calves: string;
   };
   hero: {
     headline: string;
@@ -181,6 +182,16 @@ export interface SiteContent {
     heading: string;
     items: { question: string; answer: string }[];
   };
+  calvesSection: {
+    kicker: string;
+    heading: string;
+    description: string;
+    badge: string;
+    features: { title: string; detail: string }[];
+    note: string;
+    cta: string;
+    whatsappMessage: string;
+  };
   earthZoom: {
     startJourney: string;
     skipIntro: string;
@@ -274,6 +285,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       switchAriaLabel: 'التبديل إلى اللغة الإنجليزية',
       recipes: 'وصفات',
       faq: 'أسئلة شائعة',
+      calves: 'عجول لحم',
     },
     hero: {
       headline: 'جبنة بيضاء مغلية بمطّة أصيلة',
@@ -718,6 +730,32 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
         'قائمة نقاط البيع المعتمدة قيد التحديث. للطلب أو الاستفسار عن أقرب نقطة توزيع، تواصل معنا وسندلّك.',
       cta: 'اسأل عن أقرب نقطة توزيع',
     },
+    calvesSection: {
+      kicker: 'من مزرعتنا',
+      heading: 'عجول لحم للبيع — البيع بالكيلو',
+      description:
+        'عجول لحم جاهزة للبيع بالكيلو من شركة الحلا الزراعية في دورا - الخليل. للاستفسار عن التوفر والسعر وتفاصيل الشراء، تواصل معنا مباشرة عبر واتساب.',
+      badge: 'البيع بالكيلو',
+      features: [
+        {
+          title: 'تربية محلية',
+          detail: 'عجول تُربّى محليًا في دورا - الخليل ضمن عمل الشركة الزراعي.',
+        },
+        {
+          title: 'تغذية ورعاية',
+          detail: 'اهتمام بالتغذية والرعاية اليومية حتى يكون العجل جاهزًا للبيع.',
+        },
+        {
+          title: 'معاينة ووزن قبل الشراء',
+          detail:
+            'نسّق معنا عبر واتساب لترتيب المعاينة والوزن والاتفاق على التفاصيل قبل إتمام الشراء.',
+        },
+      ],
+      note: 'التوفر والتفاصيل تُؤكَّد عند التواصل، والسعر يُعرف بالاستفسار عبر واتساب.',
+      cta: 'استفسر عبر واتساب',
+      whatsappMessage:
+        'مرحبًا شركة الحلا الزراعية، بدي أستفسر عن عجول لحم للبيع بالكيلو. الكمية / الوزن المطلوب: ... المدينة: ... يرجى إفادتي بالتوفر والسعر والتفاصيل.',
+    },
     recipesSection: {
       kicker: 'وصفات بالجبنة البيضاء المغلية',
       heading: 'من صينية الكنافة إلى الفطائر',
@@ -832,6 +870,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       switchAriaLabel: 'Switch language to Arabic',
       recipes: 'Recipes',
       faq: 'FAQ',
+      calves: 'Beef Calves',
     },
     hero: {
       headline: 'Boiled white cheese, authentic stretch',
@@ -1278,6 +1317,32 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       emptyNote:
         'Our list of approved sales points is being updated. Contact us to order or ask about the nearest distribution point.',
       cta: 'Ask about the nearest distribution point',
+    },
+    calvesSection: {
+      kicker: 'From our farm',
+      heading: 'Beef calves for sale — sold by the kilo',
+      description:
+        'Beef calves ready for sale by the kilo from Al-Hala Agricultural Company in Dura, Hebron. For availability, pricing, and purchase details, contact us directly on WhatsApp.',
+      badge: 'Sold by the kilo',
+      features: [
+        {
+          title: 'Locally raised',
+          detail: 'Calves raised locally in Dura, Hebron, as part of the company farm work.',
+        },
+        {
+          title: 'Feeding & care',
+          detail: 'Daily feeding and care until each calf is ready for sale.',
+        },
+        {
+          title: 'Inspect & weigh before buying',
+          detail:
+            'Message us on WhatsApp to arrange inspection, weighing, and agreeing the details before purchase.',
+        },
+      ],
+      note: 'Availability and details are confirmed on contact; pricing is shared on WhatsApp inquiry.',
+      cta: 'Ask on WhatsApp',
+      whatsappMessage:
+        'Hello Al-Hala Agricultural Company, I would like to ask about beef calves sold by the kilo. Quantity / weight needed: ... City: ... Please share availability, pricing, and details.',
     },
     recipesSection: {
       kicker: 'Recipes with Boiled White Cheese',
