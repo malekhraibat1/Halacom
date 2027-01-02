@@ -522,7 +522,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       heading: 'للطلبات والتوزيع بالجملة',
       description:
         'يسعد فريق شركة الحلا الزراعية بالرد على استفسارات المحلات والتجار وتنسيق طلبات الجبنة البيضاء المغلية مباشرة عبر الهاتف أو واتساب أو البريد الإلكتروني.',
-      addressLabel: 'العنوان',
+      addressLabel: 'موقع الشركة والمزرعة',
       primaryPhoneLabel: 'هاتف وواتساب',
       secondaryPhoneLabel: 'هاتف التواصل',
       emailLabel: 'البريد الإلكتروني',
@@ -848,7 +848,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
         ],
         calvesLink: 'شوف عروض العجول',
         orderLink: 'اطلب بالخيارات',
-        mapLink: 'موقع المزرعة على الخريطة — دورا، الخليل',
+        mapLink: 'موقع الشركة والمزرعة على الخريطة — دورا، الخليل',
       },
     },
     recipesSection: {
@@ -1166,7 +1166,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       heading: 'For orders and wholesale distribution',
       description:
         'Our team at Al-Hala Agricultural Company responds directly to sweet shops, retailers, and distributors via phone, WhatsApp, or email.',
-      addressLabel: 'Address',
+      addressLabel: 'Company & farm location',
       primaryPhoneLabel: 'Phone & WhatsApp',
       secondaryPhoneLabel: 'Direct Line',
       emailLabel: 'Email',
@@ -1494,7 +1494,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
         ],
         calvesLink: 'See the calf offers',
         orderLink: 'Order with options',
-        mapLink: 'Farm location on the map — Dura, Hebron',
+        mapLink: 'Company & farm location on the map — Dura, Hebron',
       },
     },
     recipesSection: {
