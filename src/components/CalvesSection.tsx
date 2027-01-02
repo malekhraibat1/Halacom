@@ -1,6 +1,6 @@
 import { Beef, Eye, Leaf, MessageCircle, Scale } from 'lucide-react';
-import { COMPANY } from '../data/company';
 import type { SiteContent } from '../data/translations';
+import { openOrder } from './OrderWizard';
 
 const FEATURE_ICONS = [Leaf, Beef, Scale];
 
@@ -9,9 +9,6 @@ export function CalvesSection({
 }: {
   content: SiteContent['calvesSection'];
 }) {
-  const href = `https://wa.me/${COMPANY.primaryPhone.whatsapp}?text=${encodeURIComponent(
-    content.whatsappMessage
-  )}`;
   return (
     <section id="calves" className="relative overflow-hidden bg-deep text-[#f7f1e3]">
       <div className="tatreez-divider" aria-hidden="true" />
@@ -56,15 +53,14 @@ export function CalvesSection({
         </div>
 
         <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-5">
-          <a
-            href={href}
-            target="_blank"
-            rel="noreferrer"
+          <button
+            type="button"
+            onClick={() => openOrder('calves')}
             className="inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-bold text-[#0a3520] bg-gradient-to-b from-[#e3c565] to-[#c9a227] hover:brightness-110 rounded-full shadow-xl whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#c9a227]"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
             <span>{content.cta}</span>
-          </a>
+          </button>
           <p className="flex items-start gap-2 text-sm text-[#f7f1e3]/72 leading-relaxed max-w-md">
             <Eye className="w-4 h-4 mt-0.5 shrink-0 text-[#e3c565]" aria-hidden="true" />
             <span>{content.note}</span>

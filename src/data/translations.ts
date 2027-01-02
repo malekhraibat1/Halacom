@@ -159,6 +159,33 @@ export interface SiteContent {
       quantity: string;
     }) => string;
   };
+  orderWizard: {
+    kicker: string;
+    heading: string;
+    description: string;
+    productLabel: string;
+    quantityLabel: string;
+    orderTypeLabel: string;
+    orderTypes: string[];
+    deliveryLabel: string;
+    deliveryOptions: string[];
+    cityLabel: string;
+    cities: string[];
+    otherCity: string;
+    cityPlaceholder: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    notesLabel: string;
+    notesPlaceholder: string;
+    summaryTitle: string;
+    submitButton: string;
+    directWhatsapp: string;
+    errorName: string;
+    errorCity: string;
+    kgUnit: string;
+    messageTitle: string;
+    messageClosing: string;
+  };
   whereToFind: {
     kicker: string;
     heading: string;
@@ -720,6 +747,34 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
         lines.push('يرجى إفادتنا بالسعر وتفاصيل التوصيل.');
         return lines.join('\n');
       },
+    },
+    orderWizard: {
+      kicker: 'اطلب بخيارات سريعة',
+      heading: 'اختر طلبك بضغطات، ونجهّز لك رسالة مرتبة',
+      description:
+        'بدون كتابة طويلة: اختر المنتج والكمية والمدينة من الخيارات، راجع ملخص طلبك، وأرسله واتساب برسالة منسقة جاهزة.',
+      productLabel: 'المنتج',
+      quantityLabel: 'الكمية',
+      orderTypeLabel: 'نوع الطلب',
+      orderTypes: ['جملة', 'مفرق'],
+      deliveryLabel: 'الاستلام',
+      deliveryOptions: ['توصيل', 'استلام من الشركة', 'نتفق واتساب'],
+      cityLabel: 'المدينة / المنطقة',
+      cities: ['دورا', 'الخليل', 'بيت لحم', 'رام الله', 'نابلس', 'أخرى'],
+      otherCity: 'أخرى',
+      cityPlaceholder: 'اكتب مدينتك',
+      nameLabel: 'الاسم أو اسم المحل',
+      namePlaceholder: 'مثال: حلويات الخليل',
+      notesLabel: 'ملاحظات (اختياري)',
+      notesPlaceholder: 'أي تفاصيل إضافية؟',
+      summaryTitle: 'ملخص طلبك',
+      submitButton: 'إرسال الطلب عبر واتساب',
+      directWhatsapp: 'أو افتح واتساب مباشرة بدون نموذج',
+      errorName: 'يرجى إدخال الاسم أو اسم المحل.',
+      errorCity: 'يرجى كتابة المدينة.',
+      kgUnit: 'كغم',
+      messageTitle: '🧾 *طلب جديد — شركة الحلا الزراعية*',
+      messageClosing: 'يرجى تأكيد التوفر والتفاصيل. شكرًا 🌿',
     },
     whereToFind: {
       kicker: 'التوزيع',
@@ -1308,6 +1363,34 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
         lines.push('Please share pricing and delivery details.');
         return lines.join('\n');
       },
+    },
+    orderWizard: {
+      kicker: 'Order with quick options',
+      heading: 'Tap your choices, we prepare a tidy message',
+      description:
+        'No long typing: pick the product, quantity, and city from the options, review your summary, and send it on WhatsApp as a formatted message.',
+      productLabel: 'Product',
+      quantityLabel: 'Quantity',
+      orderTypeLabel: 'Order type',
+      orderTypes: ['Wholesale', 'Retail'],
+      deliveryLabel: 'Receiving',
+      deliveryOptions: ['Delivery', 'Pickup from company', 'Agree on WhatsApp'],
+      cityLabel: 'City / Area',
+      cities: ['Dura', 'Hebron', 'Bethlehem', 'Ramallah', 'Nablus', 'Other'],
+      otherCity: 'Other',
+      cityPlaceholder: 'Type your city',
+      nameLabel: 'Name or shop name',
+      namePlaceholder: 'e.g. Hebron Sweets',
+      notesLabel: 'Notes (optional)',
+      notesPlaceholder: 'Any extra details?',
+      summaryTitle: 'Your order summary',
+      submitButton: 'Send order via WhatsApp',
+      directWhatsapp: 'Or open WhatsApp directly without the form',
+      errorName: 'Please enter your name or shop name.',
+      errorCity: 'Please type your city.',
+      kgUnit: 'kg',
+      messageTitle: '🧾 *New order — Al-Hala Agricultural Company*',
+      messageClosing: 'Please confirm availability and details. Thank you 🌿',
     },
     whereToFind: {
       kicker: 'Distribution',

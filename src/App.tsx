@@ -17,10 +17,10 @@ import {
   Reveal,
   TrustBar,
   WhereToFindSection,
-  WholesaleOrderForm,
 } from './components/ImprovementSections';
 import { CompanyLogo } from './components/CompanyLogo';
 import { CalvesSection } from './components/CalvesSection';
+import { OrderWizard, openOrder } from './components/OrderWizard';
 import { COMPANY, IMAGES } from './data/company';
 import { TRANSLATIONS, type Language } from './data/translations';
 
@@ -110,10 +110,10 @@ export default function App() {
               {' — '}{content.tagline}. {content.hero.descriptionSuffix}
             </p>
             <div className="hero-rise hero-rise-4 mt-9 flex flex-col sm:flex-row sm:items-center gap-3.5">
-              <a href={`https://wa.me/${COMPANY.primaryPhone.whatsapp}?text=${encodeURIComponent(content.floatingWhatsapp.message)}`} target="_blank" rel="noreferrer"
+              <button type="button" onClick={() => openOrder()}
                 className="inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-bold text-[#0a3520] bg-gradient-to-b from-[#e3c565] to-[#c9a227] hover:brightness-110 rounded-full shadow-xl whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#c9a227]">
                 <MessageCircle className="w-5 h-5" /><span>{content.hero.ctaPrimary}</span>
-              </a>
+              </button>
               <a href="#product" className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-[#f7f1e3] border border-[#f7f1e3]/45 hover:border-[#e3c565] hover:text-[#e3c565] rounded-full glass-card whitespace-nowrap">
                 {content.hero.ctaSecondary}
               </a>
@@ -146,9 +146,10 @@ export default function App() {
           <CalvesSection content={content.calvesSection} />
         </Reveal>
         <Reveal>
-          <WholesaleOrderForm
-            content={content.wholesaleForm}
+          <OrderWizard
+            content={content.orderWizard}
             products={content.productsSection.items}
+            calvesName={content.calvesSection.heading}
           />
         </Reveal>
         <WholesaleEstimatorSection content={content.estimatorSection} />

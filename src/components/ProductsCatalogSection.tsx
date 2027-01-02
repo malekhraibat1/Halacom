@@ -3,6 +3,7 @@ import { Check, MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucid
 import { COMPANY } from '../data/company';
 import type { SiteContent } from '../data/translations';
 import { ResilientImage } from './ResilientImage';
+import { openOrder } from './OrderWizard';
 
 interface ProductsCatalogSectionProps {
   content: SiteContent['productsSection'];
@@ -159,17 +160,14 @@ export function ProductsCatalogSection({
                   </div>
 
                   <div className="mt-auto space-y-2.5">
-                  <a
-                    href={`https://wa.me/${COMPANY.primaryPhone.whatsapp}?text=${encodeURIComponent(
-                      `${product.name} — ${content.orderWhatsapp}`
-                    )}`}
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => openOrder(product.id)}
                     className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 text-base font-semibold rounded-lg bg-brand text-white hover:bg-brand-hover transition-colors"
                   >
                     <MessageCircle className="w-5 h-5" aria-hidden="true" />
                     <span>{content.orderWhatsapp}</span>
-                  </a>
+                  </button>
                   <button
                     type="button"
                     onClick={() => addToCart(product)}
