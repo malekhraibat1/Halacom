@@ -35,6 +35,7 @@ export interface SiteContent {
     switchAriaLabel: string;
     recipes: string;
     faq: string;
+    calves: string;
   };
   hero: {
     headline: string;
@@ -158,6 +159,33 @@ export interface SiteContent {
       quantity: string;
     }) => string;
   };
+  orderWizard: {
+    kicker: string;
+    heading: string;
+    description: string;
+    productLabel: string;
+    quantityLabel: string;
+    orderTypeLabel: string;
+    orderTypes: string[];
+    deliveryLabel: string;
+    deliveryOptions: string[];
+    cityLabel: string;
+    cities: string[];
+    otherCity: string;
+    cityPlaceholder: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    notesLabel: string;
+    notesPlaceholder: string;
+    summaryTitle: string;
+    submitButton: string;
+    directWhatsapp: string;
+    errorName: string;
+    errorCity: string;
+    kgUnit: string;
+    messageTitle: string;
+    messageClosing: string;
+  };
   whereToFind: {
     kicker: string;
     heading: string;
@@ -180,6 +208,28 @@ export interface SiteContent {
     kicker: string;
     heading: string;
     items: { question: string; answer: string }[];
+  };
+  calvesSection: {
+    kicker: string;
+    heading: string;
+    description: string;
+    badge: string;
+    features: { title: string; detail: string }[];
+    note: string;
+    cta: string;
+    whatsappMessage: string;
+    offers: { id: string; title: string; detail: string; points: string[]; cta: string; image: string; imageAlt: string }[];
+    stepsTitle: string;
+    purchaseSteps: { title: string; detail: string }[];
+    farm: {
+      kicker: string;
+      heading: string;
+      description: string;
+      steps: { title: string; detail: string }[];
+      calvesLink: string;
+      orderLink: string;
+      mapLink: string;
+    };
   };
   earthZoom: {
     startJourney: string;
@@ -274,6 +324,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       switchAriaLabel: 'التبديل إلى اللغة الإنجليزية',
       recipes: 'وصفات',
       faq: 'أسئلة شائعة',
+      calves: 'عجول لحم',
     },
     hero: {
       headline: 'جبنة بيضاء مغلية بمطّة أصيلة',
@@ -473,7 +524,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       heading: 'للطلبات والتوزيع بالجملة',
       description:
         'يسعد فريق شركة الحلا الزراعية بالرد على استفسارات المحلات والتجار وتنسيق طلبات الجبنة البيضاء المغلية مباشرة عبر الهاتف أو واتساب أو البريد الإلكتروني.',
-      addressLabel: 'العنوان',
+      addressLabel: 'موقع الشركة والمزرعة',
       primaryPhoneLabel: 'هاتف وواتساب',
       secondaryPhoneLabel: 'هاتف التواصل',
       emailLabel: 'البريد الإلكتروني',
@@ -709,6 +760,34 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
         return lines.join('\n');
       },
     },
+    orderWizard: {
+      kicker: 'اطلب بخيارات سريعة',
+      heading: 'اختر طلبك بضغطات، ونجهّز لك رسالة مرتبة',
+      description:
+        'بدون كتابة طويلة: اختر المنتج والكمية والمدينة من الخيارات، راجع ملخص طلبك، وأرسله واتساب برسالة منسقة جاهزة.',
+      productLabel: 'المنتج',
+      quantityLabel: 'الكمية',
+      orderTypeLabel: 'نوع الطلب',
+      orderTypes: ['جملة', 'مفرق'],
+      deliveryLabel: 'الاستلام',
+      deliveryOptions: ['توصيل', 'استلام من الشركة', 'نتفق واتساب'],
+      cityLabel: 'المدينة / المنطقة',
+      cities: ['دورا', 'الخليل', 'بيت لحم', 'رام الله', 'نابلس', 'أخرى'],
+      otherCity: 'أخرى',
+      cityPlaceholder: 'اكتب مدينتك',
+      nameLabel: 'الاسم أو اسم المحل',
+      namePlaceholder: 'مثال: حلويات الخليل',
+      notesLabel: 'ملاحظات (اختياري)',
+      notesPlaceholder: 'أي تفاصيل إضافية؟',
+      summaryTitle: 'ملخص طلبك',
+      submitButton: 'إرسال الطلب عبر واتساب',
+      directWhatsapp: 'أو افتح واتساب مباشرة بدون نموذج',
+      errorName: 'يرجى إدخال الاسم أو اسم المحل.',
+      errorCity: 'يرجى كتابة المدينة.',
+      kgUnit: 'كغم',
+      messageTitle: '🧾 *طلب جديد — شركة الحلا الزراعية*',
+      messageClosing: 'يرجى تأكيد التوفر والتفاصيل. شكرًا 🌿',
+    },
     whereToFind: {
       kicker: 'التوزيع',
       heading: 'وين بتلاقينا؟',
@@ -717,6 +796,72 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       emptyNote:
         'قائمة نقاط البيع المعتمدة قيد التحديث. للطلب أو الاستفسار عن أقرب نقطة توزيع، تواصل معنا وسندلّك.',
       cta: 'اسأل عن أقرب نقطة توزيع',
+    },
+    calvesSection: {
+      kicker: 'من مزرعتنا',
+      heading: 'عجول لحم للبيع — البيع بالكيلو',
+      description:
+        'عجول لحم جاهزة للبيع بالكيلو من شركة الحلا الزراعية في دورا - الخليل. للاستفسار عن التوفر وتفاصيل الشراء، تواصل معنا مباشرة عبر واتساب.',
+      badge: 'البيع بالكيلو',
+      features: [
+        {
+          title: 'تربية محلية',
+          detail: 'عجول تُربّى محليًا في دورا - الخليل ضمن عمل الشركة الزراعي.',
+        },
+        {
+          title: 'تغذية ورعاية',
+          detail: 'اهتمام بالتغذية والرعاية اليومية حتى يكون العجل جاهزًا للبيع.',
+        },
+        {
+          title: 'معاينة ووزن قبل الشراء',
+          detail:
+            'نسّق معنا عبر واتساب لترتيب المعاينة والوزن والاتفاق على التفاصيل قبل إتمام الشراء.',
+        },
+      ],
+      note: 'التوفر والتفاصيل تُؤكَّد عند التواصل، والتفاصيل تُعرف بالاستفسار عبر واتساب.',
+      cta: 'استفسر عبر واتساب',
+      whatsappMessage:
+        'مرحبًا شركة الحلا الزراعية، بدي أستفسر عن عجول لحم للبيع بالكيلو. الكمية / الوزن المطلوب: ... المدينة: ... يرجى إفادتي بالتوفر والتفاصيل.',
+      offers: [
+        {
+          id: 'calves',
+          title: 'عجول لحم للبيع',
+          detail: 'عجل حي من مزرعتنا، يُباع بالوزن بعد المعاينة والاتفاق على التفاصيل.',
+          points: ['تربية محلية في دورا - الخليل', 'معاينة ووزن قبل الشراء', 'الاستفسار والتنسيق عبر واتساب'],
+          cta: 'اطلب عجلًا حيًا',
+          image: '/calves-live.svg',
+          imageAlt: 'عجول لحم في مزرعة',
+        },
+        {
+          id: 'calf-meat',
+          title: 'لحم عجول بالكيلو',
+          detail: 'لحم عجول يُطلب بالكيلو حسب حاجتك، وتُؤكَّد التفاصيل عند التواصل.',
+          points: ['الطلب بالكيلو', 'اختر الكمية من الخيارات', 'التأكيد والتنسيق عبر واتساب'],
+          cta: 'اطلب لحم عجول',
+          image: '/calf-meat.svg',
+          imageAlt: 'قطع لحم عجل طازجة',
+        },
+      ],
+      stepsTitle: 'كيف تشتري؟',
+      purchaseSteps: [
+        { title: 'اختر من الخيارات', detail: 'عجل حي بالوزن أو لحم عجول بالكيلو، وحدد الكمية ومدينتك من نموذج الطلب.' },
+        { title: 'أكّد على واتساب', detail: 'بيوصلك ملخص طلبك جاهز على واتساب، ومنأكد معك التوفر والتفاصيل.' },
+        { title: 'معاينة ووزن', detail: 'للعجل الحي مننسّق المعاينة والوزن قبل إتمام الشراء، وكل التفاصيل بالاتفاق.' },
+      ],
+      farm: {
+        kicker: 'مزرعتنا',
+        heading: 'عندنا مزرعة أبقار وعجول',
+        description:
+          'من المزرعة إلى المنتج: أبقار الحليب لجبنتنا البيضاء المغلية، وعجول اللحم للبيع بالوزن ولحم العجول بالكيلو — تربية محلية ورعاية وتغذية يومية في دورا - الخليل.',
+        steps: [
+          { title: 'أبقار الحليب', detail: 'حليب بقري طازج لجبنة الحلا البيضاء المغلية.' },
+          { title: 'عجول اللحم', detail: 'عجول تُربّى عندنا وتُعرض للبيع بالوزن أو لحمًا بالكيلو.' },
+          { title: 'رعاية وتغذية', detail: 'اهتمام يومي بالتغذية والرعاية ضمن عملنا الزراعي المحلي.' },
+        ],
+        calvesLink: 'شوف عروض العجول',
+        orderLink: 'اطلب بالخيارات',
+        mapLink: 'موقع الشركة والمزرعة على الخريطة — دورا، الخليل',
+      },
     },
     recipesSection: {
       kicker: 'وصفات بالجبنة البيضاء المغلية',
@@ -832,6 +977,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       switchAriaLabel: 'Switch language to Arabic',
       recipes: 'Recipes',
       faq: 'FAQ',
+      calves: 'Beef Calves',
     },
     hero: {
       headline: 'Boiled white cheese, authentic stretch',
@@ -1032,7 +1178,7 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       heading: 'For orders and wholesale distribution',
       description:
         'Our team at Al-Hala Agricultural Company responds directly to sweet shops, retailers, and distributors via phone, WhatsApp, or email.',
-      addressLabel: 'Address',
+      addressLabel: 'Company & farm location',
       primaryPhoneLabel: 'Phone & WhatsApp',
       secondaryPhoneLabel: 'Direct Line',
       emailLabel: 'Email',
@@ -1270,6 +1416,34 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
         return lines.join('\n');
       },
     },
+    orderWizard: {
+      kicker: 'Order with quick options',
+      heading: 'Tap your choices, we prepare a tidy message',
+      description:
+        'No long typing: pick the product, quantity, and city from the options, review your summary, and send it on WhatsApp as a formatted message.',
+      productLabel: 'Product',
+      quantityLabel: 'Quantity',
+      orderTypeLabel: 'Order type',
+      orderTypes: ['Wholesale', 'Retail'],
+      deliveryLabel: 'Receiving',
+      deliveryOptions: ['Delivery', 'Pickup from company', 'Agree on WhatsApp'],
+      cityLabel: 'City / Area',
+      cities: ['Dura', 'Hebron', 'Bethlehem', 'Ramallah', 'Nablus', 'Other'],
+      otherCity: 'Other',
+      cityPlaceholder: 'Type your city',
+      nameLabel: 'Name or shop name',
+      namePlaceholder: 'e.g. Hebron Sweets',
+      notesLabel: 'Notes (optional)',
+      notesPlaceholder: 'Any extra details?',
+      summaryTitle: 'Your order summary',
+      submitButton: 'Send order via WhatsApp',
+      directWhatsapp: 'Or open WhatsApp directly without the form',
+      errorName: 'Please enter your name or shop name.',
+      errorCity: 'Please type your city.',
+      kgUnit: 'kg',
+      messageTitle: '🧾 *New order — Al-Hala Agricultural Company*',
+      messageClosing: 'Please confirm availability and details. Thank you 🌿',
+    },
     whereToFind: {
       kicker: 'Distribution',
       heading: 'Where to find us',
@@ -1278,6 +1452,72 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
       emptyNote:
         'Our list of approved sales points is being updated. Contact us to order or ask about the nearest distribution point.',
       cta: 'Ask about the nearest distribution point',
+    },
+    calvesSection: {
+      kicker: 'From our farm',
+      heading: 'Beef calves for sale — sold by the kilo',
+      description:
+        'Beef calves ready for sale by the kilo from Al-Hala Agricultural Company in Dura, Hebron. For availability and purchase details, contact us directly on WhatsApp.',
+      badge: 'Sold by the kilo',
+      features: [
+        {
+          title: 'Locally raised',
+          detail: 'Calves raised locally in Dura, Hebron, as part of the company farm work.',
+        },
+        {
+          title: 'Feeding & care',
+          detail: 'Daily feeding and care until each calf is ready for sale.',
+        },
+        {
+          title: 'Inspect & weigh before buying',
+          detail:
+            'Message us on WhatsApp to arrange inspection, weighing, and agreeing the details before purchase.',
+        },
+      ],
+      note: 'Availability and details are confirmed on contact; details are shared on WhatsApp inquiry.',
+      cta: 'Ask on WhatsApp',
+      whatsappMessage:
+        'Hello Al-Hala Agricultural Company, I would like to ask about beef calves sold by the kilo. Quantity / weight needed: ... City: ... Please share availability and details.',
+      offers: [
+        {
+          id: 'calves',
+          title: 'Beef calves for sale',
+          detail: 'A live calf from our farm, sold by weight after inspection and agreeing the details.',
+          points: ['Locally raised in Dura, Hebron', 'Inspect and weigh before buying', 'Ask and coordinate on WhatsApp'],
+          cta: 'Order a live calf',
+          image: '/calves-live.svg',
+          imageAlt: 'Beef calves on a farm',
+        },
+        {
+          id: 'calf-meat',
+          title: 'Calf meat by the kilo',
+          detail: 'Calf meat ordered by the kilo to suit your need, with details confirmed on contact.',
+          points: ['Ordered by the kilo', 'Pick the quantity from the options', 'Confirmed and coordinated on WhatsApp'],
+          cta: 'Order calf meat',
+          image: '/calf-meat.svg',
+          imageAlt: 'Fresh calf meat cuts',
+        },
+      ],
+      stepsTitle: 'How to buy',
+      purchaseSteps: [
+        { title: 'Pick from the options', detail: 'A live calf by weight or calf meat by the kilo — set the quantity and your city in the order form.' },
+        { title: 'Confirm on WhatsApp', detail: 'Your order summary arrives ready on WhatsApp, and we confirm availability and details with you.' },
+        { title: 'Inspect & weigh', detail: 'For a live calf we arrange inspection and weighing before purchase, with all details agreed.' },
+      ],
+      farm: {
+        kicker: 'Our farm',
+        heading: 'We have a cattle & calf farm',
+        description:
+          'From farm to product: dairy cows for our boiled white cheese, and beef calves sold by weight and calf meat by the kilo — locally raised with daily care and feeding in Dura, Hebron.',
+        steps: [
+          { title: 'Dairy cows', detail: 'Fresh cow milk for Al-Hala boiled white cheese.' },
+          { title: 'Beef calves', detail: 'Calves raised with us, offered live by weight or as meat by the kilo.' },
+          { title: 'Care & feeding', detail: 'Daily attention to feeding and care within our local farm work.' },
+        ],
+        calvesLink: 'See the calf offers',
+        orderLink: 'Order with options',
+        mapLink: 'Company & farm location on the map — Dura, Hebron',
+      },
     },
     recipesSection: {
       kicker: 'Recipes with Boiled White Cheese',

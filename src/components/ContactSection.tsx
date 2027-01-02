@@ -130,9 +130,14 @@ export function ContactSection({
                     <p className="text-xs font-medium text-ink-muted mb-0.5">
                       {content.addressLabel}
                     </p>
-                    <p className="text-base font-semibold text-ink">
+                    <a
+                      href="https://www.google.com/maps?q=31.4286070,34.9356963"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-base font-semibold text-ink hover:text-brand underline decoration-brand/40 underline-offset-4"
+                    >
                       {location}
-                    </p>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -472,3 +477,4 @@ export function ContactSection({
     </section>
   );
 }
+

@@ -31,6 +31,7 @@ export function Header({
     { href: '#product', label: content.nav.product },
     { href: '#gallery', label: content.nav.gallery },
     { href: '#products', label: content.nav.products },
+    { href: '#calves', label: content.nav.calves },
     { href: '#recipes', label: content.nav.recipes },
     { href: '#quality', label: content.nav.quality },
     { href: '#faq', label: content.nav.faq },
