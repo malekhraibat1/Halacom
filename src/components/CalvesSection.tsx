@@ -119,12 +119,15 @@ export function CalvesSection({
               return (
                 <article
                   key={offer.id}
-                  className="relative overflow-hidden rounded-3xl p-7 sm:p-9 bg-gradient-to-b from-[#f7f1e3] to-[#efe3c8] text-[#0a3520] shadow-2xl border-2 border-[#e3c565]/70"
+                  className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#f7f1e3] to-[#efe3c8] text-[#0a3520] shadow-2xl border-2 border-[#e3c565]/70"
                 >
-                  <span
-                    className="absolute -top-10 -end-10 w-36 h-36 rounded-full bg-[#c9a227]/15"
-                    aria-hidden="true"
+                  <img
+                    src={offer.image}
+                    alt={offer.imageAlt}
+                    loading="lazy"
+                    className="w-full h-52 sm:h-60 object-cover"
                   />
+                  <div className="relative p-7 sm:p-9">
                   <span className="relative inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-b from-[#14532d] to-[#0a3520] text-[#e3c565] shadow-lg">
                     <Icon className="w-7 h-7" aria-hidden="true" />
                   </span>
@@ -152,10 +155,22 @@ export function CalvesSection({
                     <MessageCircle className="w-5 h-5" aria-hidden="true" />
                     <span>{offer.cta}</span>
                   </button>
+                  </div>
                 </article>
               );
             })}
           </div>
+
+          <h3 className="font-display text-2xl sm:text-3xl font-bold mt-14">{content.stepsTitle}</h3>
+          <ol className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {content.purchaseSteps.map((step, i) => (
+              <li key={step.title} className="glass-card rounded-2xl p-6 sm:p-7 border border-[#e3c565]/35">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-b from-[#e3c565] to-[#c9a227] text-[#0a3520] font-bold text-lg">{i + 1}</span>
+                <h4 className="font-display text-xl font-bold mt-4 leading-snug">{step.title}</h4>
+                <p className="text-[#f7f1e3]/78 leading-relaxed mt-2">{step.detail}</p>
+              </li>
+            ))}
+          </ol>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
             {content.features.map((feature, i) => {

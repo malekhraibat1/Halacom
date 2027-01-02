@@ -218,7 +218,9 @@ export interface SiteContent {
     note: string;
     cta: string;
     whatsappMessage: string;
-    offers: { id: string; title: string; detail: string; points: string[]; cta: string }[];
+    offers: { id: string; title: string; detail: string; points: string[]; cta: string; image: string; imageAlt: string }[];
+    stepsTitle: string;
+    purchaseSteps: { title: string; detail: string }[];
     farm: {
       kicker: string;
       heading: string;
@@ -827,6 +829,8 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
           detail: 'عجل حي من مزرعتنا، يُباع بالوزن بعد المعاينة والاتفاق على التفاصيل.',
           points: ['تربية محلية في دورا - الخليل', 'معاينة ووزن قبل الشراء', 'الاستفسار والتنسيق عبر واتساب'],
           cta: 'اطلب عجلًا حيًا',
+          image: '/calves-live.svg',
+          imageAlt: 'عجول لحم في مزرعة',
         },
         {
           id: 'calf-meat',
@@ -834,7 +838,15 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
           detail: 'لحم عجول يُطلب بالكيلو حسب حاجتك، وتُؤكَّد التفاصيل عند التواصل.',
           points: ['الطلب بالكيلو', 'اختر الكمية من الخيارات', 'التأكيد والتنسيق عبر واتساب'],
           cta: 'اطلب لحم عجول',
+          image: '/calf-meat.svg',
+          imageAlt: 'قطع لحم عجل طازجة',
         },
+      ],
+      stepsTitle: 'كيف تشتري؟',
+      purchaseSteps: [
+        { title: 'اختر من الخيارات', detail: 'عجل حي بالوزن أو لحم عجول بالكيلو، وحدد الكمية ومدينتك من نموذج الطلب.' },
+        { title: 'أكّد على واتساب', detail: 'بيوصلك ملخص طلبك جاهز على واتساب، ومنأكد معك التوفر والتفاصيل.' },
+        { title: 'معاينة ووزن', detail: 'للعجل الحي مننسّق المعاينة والوزن قبل إتمام الشراء، وكل التفاصيل بالاتفاق.' },
       ],
       farm: {
         kicker: 'مزرعتنا',
@@ -1473,6 +1485,8 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
           detail: 'A live calf from our farm, sold by weight after inspection and agreeing the details.',
           points: ['Locally raised in Dura, Hebron', 'Inspect and weigh before buying', 'Ask and coordinate on WhatsApp'],
           cta: 'Order a live calf',
+          image: '/calves-live.svg',
+          imageAlt: 'Beef calves on a farm',
         },
         {
           id: 'calf-meat',
@@ -1480,7 +1494,15 @@ export const TRANSLATIONS: Record<Language, SiteContent> = {
           detail: 'Calf meat ordered by the kilo to suit your need, with details confirmed on contact.',
           points: ['Ordered by the kilo', 'Pick the quantity from the options', 'Confirmed and coordinated on WhatsApp'],
           cta: 'Order calf meat',
+          image: '/calf-meat.svg',
+          imageAlt: 'Fresh calf meat cuts',
         },
+      ],
+      stepsTitle: 'How to buy',
+      purchaseSteps: [
+        { title: 'Pick from the options', detail: 'A live calf by weight or calf meat by the kilo — set the quantity and your city in the order form.' },
+        { title: 'Confirm on WhatsApp', detail: 'Your order summary arrives ready on WhatsApp, and we confirm availability and details with you.' },
+        { title: 'Inspect & weigh', detail: 'For a live calf we arrange inspection and weighing before purchase, with all details agreed.' },
       ],
       farm: {
         kicker: 'Our farm',
